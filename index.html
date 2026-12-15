@@ -67,6 +67,7 @@ button:disabled{cursor:not-allowed}
 main{padding:clamp(10px,2.6vw,28px);max-width:1220px;margin:0 auto;overflow-x:clip}
 .screen{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
 
 /* ---------- buttons ---------- */
 .btn{border:1.5px solid var(--ink);background:transparent;border-radius:10px;padding:10px 18px;font-weight:700;letter-spacing:.04em;
@@ -162,7 +163,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-
 @keyframes pulse{50%{opacity:.25;transform:scale(.7)}}
 
 /* ---------- arena ---------- */
-.arena{display:grid;grid-template-columns:minmax(200px,250px) 1fr minmax(200px,250px);gap:18px;align-items:start}
+.arena{display:grid;grid-template-columns:minmax(200px,250px) minmax(0,1fr) minmax(200px,250px);gap:18px;align-items:start}
 .seat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;position:sticky;top:70px}
 .seat.lead{border-color:var(--green);box-shadow:0 0 0 2px var(--green-soft)}
 .seat-head{display:flex;align-items:baseline;gap:8px;justify-content:space-between}
@@ -184,8 +185,8 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-
 .slot.empty .lbl{color:var(--muted)}
 
 .stage{display:grid;gap:14px;min-width:0}
-.stage-top{display:flex;align-items:stretch;gap:14px}
-.lotno{flex:1;display:flex;flex-direction:column;justify-content:center}
+.stage-top{display:flex;align-items:stretch;gap:14px;min-width:0}
+.lotno{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
 .lotno small{font-family:var(--f-num);font-weight:800;letter-spacing:.34em;font-size:12px;color:var(--muted)}
 .lotno b{font-family:var(--f-serif);font-weight:900;font-size:clamp(30px,5vw,46px);line-height:1.05}
 .clock{background:var(--clock);border-radius:12px;padding:6px 14px 8px;min-width:118px;text-align:center;position:relative;overflow:hidden;
@@ -207,7 +208,8 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-
 @keyframes dealin{from{opacity:0;transform:translateY(-14px) rotate(-2deg)}to{opacity:1;transform:rotate(-.4deg)}}
 .lot-card .stamp{position:absolute;right:18px;top:14px;border:2.5px solid var(--red);color:var(--red);font-family:var(--f-num);font-weight:900;
   letter-spacing:.12em;padding:2px 10px;transform:rotate(6deg);font-size:20px;border-radius:4px;opacity:.85}
-.lot-card .ident{display:flex;gap:16px;align-items:center;margin-bottom:14px;padding-right:92px}
+.lot-card .ident{display:flex;gap:16px;align-items:center;margin-bottom:14px;padding-right:92px;min-width:0}
+.lot-card .ident > div{min-width:0}
 .lot-card .ident svg{width:64px;height:72px;flex:none}
 .lot-card .who{font-family:var(--f-serif);font-weight:900;font-size:clamp(26px,4.2vw,38px);line-height:1.1}
 .lot-card .who-en{font-family:var(--f-num);font-weight:800;letter-spacing:.08em;color:var(--card-muted);font-size:16px}
@@ -234,7 +236,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-
 @keyframes bump{40%{transform:scale(1.18);color:var(--brass)}}
 
 .actions{display:grid;gap:10px}
-.bid-row{display:grid;grid-template-columns:86px repeat(3,1fr);gap:8px;align-items:stretch}
+.bid-row{display:grid;grid-template-columns:86px repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
 .row-lab{display:flex;flex-direction:column;justify-content:center;font-weight:700;font-size:15px;line-height:1.2}
 .row-lab small{font-weight:400;font-size:11px;color:var(--muted)}
 .bid-row.send .row-lab{color:var(--red)}
@@ -248,10 +250,12 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-
   transition:transform .1s, background .15s}
 .bid .amt{font-family:var(--f-num);font-weight:900;font-size:34px;line-height:1}
 .bid .inc{font-size:12px;color:var(--muted)}
-.bid .out{font-size:10px;line-height:1.2;color:var(--muted);margin-top:2px;white-space:nowrap}
+.bid .out{font-size:10px;line-height:1.2;color:var(--muted);margin-top:2px;max-width:100%;overflow-wrap:anywhere}
 .bid .out.warn{color:var(--red)}
 .bid.main .out{color:inherit;opacity:.85}
 .act-preview{margin:0;font-size:13px;min-height:1.3em;color:var(--ink)}
+.barstat{display:none}
+.chipinfo .ctype .short{display:none}
 .act-preview .warn{color:var(--red)}
 .price-row .decide{flex-basis:100%;font-size:13px;font-weight:700;color:var(--red)}
 .price-row .decide:empty{display:none}
@@ -261,7 +265,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-
 .bid.main .inc{color:inherit;opacity:.8}
 .bid:hover:not(:disabled){transform:translateY(-2px)}
 .bid:disabled{opacity:.32;border-color:var(--line)}
-.custom{display:grid;grid-template-columns:1fr auto auto;gap:8px}
+.custom{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
 .custom input{font-family:var(--f-num);font-weight:800;font-size:20px}
 .act-msg{min-height:1.4em;margin:0;font-size:14px;color:var(--muted)}
 .act-msg.err{color:var(--red)}
@@ -275,7 +279,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-
 /* ---------- result ---------- */
 .result-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .result-head h2{font-family:var(--f-serif);font-weight:900;font-size:clamp(30px,5vw,48px);margin:0;line-height:1}
-.teams{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:start}
+.teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:start}
 .teams .vs{font-family:var(--f-num);font-weight:900;font-size:40px;color:var(--brass);align-self:center}
 .team{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
 .team.win{border-color:var(--brass);box-shadow:0 0 0 2px var(--brass),var(--shadow)}
@@ -352,7 +356,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-
 /* ---------- responsive ---------- */
 @media (max-width: 900px){
   .home{grid-template-columns:1fr}
-  .arena{grid-template-columns:1fr 1fr;gap:10px}
+  .arena{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
   .arena .stage{grid-column:1 / -1;order:3}
   .seat{position:static;padding:10px}
   .budget{font-size:36px}
@@ -363,49 +367,108 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-
   .slot .no{font-size:13px;color:var(--ink);line-height:1.1} /* position label: always visible */
   .slot .lbl{white-space:normal;line-height:1.2;max-height:2.4em}
   .slot .pp{font-size:14px}
-  .teams{grid-template-columns:1fr}
+  .teams{grid-template-columns:minmax(0,1fr)}
   .teams .vs{justify-self:center}
 }
 @media (max-width: 560px){
+  /* a transform (even a finished transform animation) on an ancestor would make it the containing block of the
+     fixed bid bar, so the screen entrance is fade-only on phones */
+  .screen{animation:fadein .35s ease both}
+  main{padding:10px 10px calc(var(--bidbar-h, 0px) + 14px)}
   .bar{gap:8px;padding:8px 10px;flex-wrap:wrap}
   .bar small{display:none}
   .brand{flex:none}
   .brand b{font-size:17px}
   #hdr-conn-text{display:none}
   #hdr-conn{padding:5px}
-  .seat-head{flex-wrap:wrap}
-  .seat .budget{font-size:32px;margin:4px 0 0}
-  .slots{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin-top:8px}
-  .slot{min-height:28px;padding:2px;display:grid;place-items:center;overflow:hidden}
-  .slot .lbl{display:none}
-  .slot .pp{font-size:13px}
-  .lot-card .who{font-size:22px;white-space:nowrap}
-  .lot-card .who-en{font-size:13px}
-  .lotno b{font-size:28px}
-  .bid{padding:6px 4px}
+  .banner{margin:8px 10px 0}
+  .bigcode{font-size:56px}
+  .chair{min-width:0;flex:1}
+  .matchup{width:100%}
+  .start-row #btn-start{width:100%}
+  /* seats stacked, one compact panel per team: name, budget, five roomy slots */
+  .arena{grid-template-columns:minmax(0,1fr);gap:8px}
+  .arena .stage{order:3}
+  .seat{padding:8px 10px}
+  .seat-head{flex-wrap:nowrap}
+  .seat .budget{font-size:26px;display:inline-block;margin:2px 8px 0 0;vertical-align:baseline}
+  .seat .maxbid{display:inline;font-size:11px}
+  .seat .state-chip{margin-left:6px}
+  .slots{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:6px}
+  .slot{min-height:46px;padding:3px 2px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;overflow:hidden;font-size:11px}
+  .slot .no{font-size:14px}
+  .slot .lbl, .slot .avatar.chip{display:none}
+  .slot .pp{font-size:12px}
+  .chipinfo{display:flex;flex-direction:column;align-items:center;gap:1px;padding:0}
+  .chipinfo .ctype{display:block;font-size:11px}
+  .chipinfo .ctype .full{display:none}
+  .chipinfo .ctype .short{display:inline}
+  .abars.mini{display:grid;grid-template-columns:1fr 1fr;gap:1px 4px}
+  .abars.mini .abar{font-size:9px;gap:1px}
+  .abars.mini .segs i{width:4px;height:6px}
+  /* stage */
+  .stage{gap:10px}
+  .stage-top{gap:10px}
+  .lotno b{font-size:22px}
+  .lotno small{letter-spacing:.12em;font-size:11px}
+  .clock{min-width:80px;padding:4px 8px 6px}
+  .clock .num{font-size:42px}
+  .lot-card{padding:14px 12px 14px 24px;transform:none}
+  .lot-card .ident{padding-right:62px;gap:10px}
+  .lot-card .ident svg{width:40px;height:46px}
+  .lot-card .avatar.big{width:64px !important;height:64px !important}
+  .lot-card .who{font-size:20px;white-space:normal;overflow-wrap:anywhere}
+  .lot-card .who-en{font-size:12px;overflow-wrap:anywhere}
+  .lot-card .stamp{font-size:14px;right:8px;top:10px;padding:1px 6px}
   .attrs{grid-template-columns:1fr 1fr}
   .attr:nth-child(3){padding-left:0;border-left:0}
   .attr:nth-child(n+3){border-top:1px solid rgba(0,0,0,.15)}
-  .bfocus{grid-template-columns:1fr;gap:10px}
-  .abar .segs i{width:18px;height:12px}
-  .chipinfo{grid-column:1 / -1;justify-content:center}
-  .chipinfo .ctype{display:block;width:100%;text-align:center;font-size:10px}
-  .abars.mini .segs i{width:4px;height:6px}
-  .abars.mini .abar{font-size:9px}
-  .lot-card{padding:16px 16px 16px 28px}
-  .lot-card .ident{padding-right:70px}
-  .lot-card .ident svg{width:46px;height:52px}
-  .lot-card .stamp{font-size:16px;right:10px}
-  .clock{min-width:92px}
-  .clock .num{font-size:50px}
-  .bid .amt{font-size:28px}
-  .custom{grid-template-columns:1fr 1fr}
-  .bid-row{grid-template-columns:62px repeat(3,1fr);gap:6px}
+  .attr b{font-size:14px}
+  .attr b.num{font-size:20px}
+  .bfocus{grid-template-columns:minmax(0,1fr);gap:10px}
+  .abars{gap:8px 10px}
+  .abar{font-size:14px}
+  .abar .segs i{width:16px;height:12px}
+  .clues li{font-size:14px}
+  .price-row{padding:8px 12px;gap:8px}
+  .price-row .val{font-size:34px}
+  .price-row .leader{margin-left:0;max-width:100%}
+  /* bid controls: fixed bottom bar with its own timer and price, large tap targets */
+  .actions{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--bg);border-top:1px solid var(--line);
+    padding:6px 10px calc(8px + env(safe-area-inset-bottom));gap:6px;box-shadow:0 -8px 20px -12px rgba(0,0,0,.45)}
+  .barstat{display:flex;align-items:baseline;gap:10px;font-size:13px;min-width:0}
+  .barstat .bclock{font-family:var(--f-num);font-weight:900;font-size:26px;line-height:1;color:var(--red);min-width:30px}
+  .barstat span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .bid-row{grid-template-columns:48px repeat(3,minmax(0,1fr));gap:6px}
   .row-lab{font-size:13px}
-  .custom input{grid-column:1 / -1}
+  .row-lab small{font-size:9px}
+  .bid{min-height:50px;padding:4px 2px;border-radius:10px}
+  .bid .amt{font-size:22px}
+  .bid .inc{font-size:10px}
+  .bid .out{font-size:9px}
+  .custom{grid-template-columns:minmax(0,1fr) auto auto;gap:6px}
+  .custom input, .custom .btn{min-height:46px}
+  .custom .btn{padding:8px 10px;font-size:14px}
+  .act-preview{font-size:11px;min-height:0}
+  .act-preview:empty{display:none}
+  .act-msg{font-size:13px}
+  .solo .row{grid-template-columns:1fr 1fr}
+  .solo .btn{min-height:48px}
+  .log{font-size:12px}
   .modes{grid-template-columns:1fr}
-  .seat .maxbid{font-size:11px}
-  .actions{padding-bottom:env(safe-area-inset-bottom)}
+  /* result */
+  .result-head h2{font-size:28px}
+  .rules-pop .pop{position:fixed;left:10px;right:10px;top:70px;width:auto;max-height:75vh;overflow:auto}
+  .team{padding:10px}
+  .prow{grid-template-columns:auto minmax(0,1fr) auto;gap:8px}
+  .prow .avatar{display:none}
+  .prow .slotb{min-width:34px}
+  .prow .fp b{font-size:20px}
+  .strength .tot{font-size:34px}
+  .tally{font-size:40px;gap:10px}
+  .ghead .gw{margin-left:0;width:100%}
+  .gcols{gap:6px}
+  .gcol{font-size:11px}
 }
 @media (prefers-reduced-motion: reduce){ *{animation:none !important;transition:none !important} }
 </style>
@@ -501,6 +564,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-
         <article class="lot-card" id="lot-card"></article>
         <div class="price-row" id="price-row"><span class="lab" id="price-lab">当前价</span><span class="val" id="price-val">$0</span><span class="leader none" id="price-leader"></span><span class="oc" id="price-oc"></span><span class="matchnote" id="price-match"></span><span class="decide" id="price-decide"></span></div>
         <div class="actions" id="actions">
+          <div class="barstat" id="bar-stat"><b class="bclock" id="bar-clock-num">12</b><span id="bar-stat-text"></span></div>
           <div class="bid-row take"><span class="row-lab">我要<small>付给庄家</small></span>
             <button class="bid main" id="t1"><span class="amt"></span><span class="inc"></span><span class="out"></span></button>
             <button class="bid" id="t5"><span class="amt"></span><span class="inc"></span><span class="out"></span></button>
@@ -589,6 +653,7 @@ const MODE_ZH = { A: "盲身份", B: "明牌盲序", R: "随机" };
 // blind-card archetypes (assigned in data/build.mjs from the chosen-season stat profile within the theme pool)
 const TYPE_ZH = { S: "得分手", P: "组织者", H: "射手", D: "防守者", R: "篮板手", A: "全能", X: "角色球员" };
 const BAR_LABELS = ["得分", "篮板", "组织", "防守"];
+const TYPE_SHORT = { S: "得分", P: "组织", H: "射手", D: "防守", R: "篮板", A: "全能", X: "角色" };
 const STAT_KEYS = ["gp", "pts", "reb", "ast", "stl", "blk", "tov", "fgm", "fga", "ftm", "fta", "tpm"];
 
 function mulberry32(a) {
@@ -1508,7 +1573,7 @@ function avatar(size, opts, cls) {
 
 const MODE_DESC = { A: "只看身高区间、位置、球员类型和得分、篮板、组织、防守四项能力档位", B: "名字和履历公开，但后面还有谁、一共几件都不知道", R: "开局时随机二选一" };
 
-function show(id) { for (const s of ["home", "lobby", "game", "result"]) $("scr-" + s).classList.toggle("hidden", s !== id); }
+function show(id) { for (const s of ["home", "lobby", "game", "result"]) $("scr-" + s).classList.toggle("hidden", s !== id); if (id !== "game") document.documentElement.style.setProperty("--bidbar-h", "0px"); }
 function setHomeMsg(t, err) { const m = $("home-msg"); m.textContent = t; m.className = "msg" + (err ? "" : " ok"); }
 function markUnavailable() {
   $("backend-label").textContent = "这个页面在当前查看方式下无法使用联机房间。可以换一种方式打开，或把文件保存到本地用浏览器打开（走点对点连接）。";
@@ -1615,7 +1680,11 @@ function renderSeat(node, V, s, me) {
       li.appendChild(avatar(22, P ? { pos: P.pos, en: P.en, id: P.id, load: true } : { blind: true }, "chip"));
     }
     const lbl = el("span", "lbl", e ? e[2] : "空位");
-    if (e && V.md === "A") { const info = el("span", "chipinfo"); info.appendChild(el("b", "ctype", TYPE_ZH[e[9]] || "")); info.appendChild(abilityBars(e[10], true)); li.appendChild(info); }
+    if (e && V.md === "A") {
+      const info = el("span", "chipinfo"), ty = el("b", "ctype");
+      ty.appendChild(el("span", "full", TYPE_ZH[e[9]] || "")); ty.appendChild(el("span", "short", TYPE_SHORT[e[9]] || ""));
+      info.appendChild(ty); info.appendChild(abilityBars(e[10], true)); li.appendChild(info);
+    }
     if (e) {
       const kind = e[8] >= 100 ? "主位置" : e[8] >= 90 ? "副位置" : `错位 ${e[8]}%`;
       let tag = kind;
@@ -1804,6 +1873,8 @@ function renderGame(V) {
 
   const acting = me >= 0 && V.ph === "lot";
   $("actions").classList.toggle("hidden", !acting);
+  if (acting) $("bar-stat-text").textContent = V.ld >= 0 ? `当前 $${V.pr} · ${V.ld === me ? "你" : "对面"}${V.kd === "send" ? "要送走" : "要他"}${V.mt >= 0 ? " · 已跟平" : ""}` : `起拍 $${RULES.startPrice} · 暂无出价 · 没人出价归${V.oc === me ? "你" : "对面"}`;
+  syncBidBar();
   if (acting) {
     const pending = guestPending(V);
     const matched = V.mt >= 0;
@@ -1872,6 +1943,14 @@ function renderGame(V) {
   if (log.dataset.key !== lk) { log.dataset.key = lk; clear(log); for (const line of V.lg) log.appendChild(el("li", null, line)); }
 }
 
+// on phones the bid controls are a fixed bottom bar: reserve exactly its height at the end of the page
+function syncBidBar() {
+  requestAnimationFrame(() => {
+    const a = $("actions");
+    const fixed = !a.classList.contains("hidden") && !$("scr-game").classList.contains("hidden") && getComputedStyle(a).position === "fixed";
+    document.documentElement.style.setProperty("--bidbar-h", fixed ? a.offsetHeight + "px" : "0px");
+  });
+}
 function renderActMsg() {
   const m = $("act-msg");
   if (S.msg) { m.textContent = S.msg; m.className = "act-msg" + (S.msgErr ? " err" : ""); }
@@ -2076,6 +2155,7 @@ function clockFrame() {
   const secs = Math.ceil(rem / 1000);
   const num = $("clock-num");
   if (num.textContent !== String(secs)) num.textContent = String(secs);
+  const bn = $("bar-clock-num"); if (bn.textContent !== String(secs)) bn.textContent = String(secs);
   $("clock").classList.toggle("paused", V.pa);
   num.classList.toggle("calm", secs > 5 || V.ph === "intro" || V.ph === "auto");
   num.classList.toggle("flash", secs <= 3 && !V.pa && (V.ph === "lot" || V.ph === "pick"));
