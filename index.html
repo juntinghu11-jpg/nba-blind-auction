@@ -249,14 +249,12 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-
 .clock .bar-fill{height:100%;background:#ff4637;width:100%;transform-origin:left}
 .clock.paused .num{color:#7f776b;text-shadow:none}
 
-.lot-card{position:relative;background:var(--card);color:var(--card-ink);border-radius:6px;padding:22px 24px 20px 34px;box-shadow:var(--shadow);
-  transform:rotate(-.4deg);
-  background-image:radial-gradient(circle at 12px 50%, var(--bg) 5px, transparent 5.5px);
-  background-size:24px 22px;background-repeat:repeat-y;background-position:0 0;animation:dealin .5s cubic-bezier(.2,.8,.2,1) both}
-@keyframes dealin{from{opacity:0;transform:translateY(-14px) rotate(-2deg)}to{opacity:1;transform:rotate(-.4deg)}}
+.lot-card{position:relative;background:var(--card);color:var(--card-ink);border-radius:6px;padding:22px 24px 20px;box-shadow:var(--shadow);
+  border:1px solid var(--line);animation:dealin .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes dealin{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
 .lot-card .stamp{position:absolute;right:18px;top:14px;border:2.5px solid var(--red);color:var(--red);font-family:var(--f-num);font-weight:900;
   letter-spacing:.12em;padding:2px 10px;transform:rotate(6deg);font-size:20px;border-radius:4px;opacity:.85}
-.lot-card .ident{display:flex;gap:16px;align-items:center;margin-bottom:14px;padding-right:92px;min-width:0}
+.lot-card .ident{display:flex;gap:16px;align-items:center;margin-bottom:14px;min-width:0}
 .lot-card .ident > div{min-width:0}
 .lot-card .ident svg{width:64px;height:72px;flex:none}
 .lot-card .who{font-family:var(--f-serif);font-weight:900;font-size:clamp(26px,4.2vw,38px);line-height:1.1}
@@ -476,8 +474,8 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-
   .lotno small{letter-spacing:.12em;font-size:11px}
   .clock{min-width:80px;padding:4px 8px 6px}
   .clock .num{font-size:42px}
-  .lot-card{padding:14px 12px 14px 24px;transform:none}
-  .lot-card .ident{padding-right:62px;gap:10px}
+  .lot-card{padding:14px 12px}
+  .lot-card .ident{gap:10px}
   .lot-card .ident svg{width:40px;height:46px}
   .lot-card .avatar.big{width:64px !important;height:64px !important}
   .lot-card .who{font-size:20px;white-space:normal;overflow-wrap:anywhere}
@@ -533,6 +531,42 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-
   .gcols{gap:6px}
   .gcol{font-size:11px}
 }
+
+/* ---------- 二选一 (pick one of two), built from the same parts ---------- */
+.fmP .bid-row.send,.fmP #b-send{display:none !important}
+.fmP .custom{grid-template-columns:minmax(0,1fr) auto}
+.ptable{width:100%;border-collapse:collapse;table-layout:fixed}
+.ptable th,.ptable td{padding:6px 8px;border-top:1px solid rgba(0,0,0,.12);text-align:left;vertical-align:middle;font-size:15px;overflow-wrap:anywhere}
+.ptable tr:first-child th{border-top:0}
+.ptable .rowlab{width:4.4em;color:var(--card-muted);font-weight:400;font-size:12px}
+.ptable .phead{display:flex;align-items:center;gap:8px;width:100%;background:rgba(148,100,16,.08);color:var(--card-ink);border:1.5px solid rgba(70,45,10,.25);border-radius:10px;padding:6px 8px;text-align:left;min-height:44px}
+.ptable .ab{font-family:var(--f-num);font-weight:900;font-size:20px;color:#946410}
+.lot-card .tags .nick{color:var(--card-ink)}
+.lot-card .rumor small{color:var(--card-muted)}
+.lot-card .hchip{color:var(--card-ink)}
+.lot-card .bblock .blab{color:var(--card-muted)}
+.state-chip.lead{color:var(--on-brass)}
+.ptable .pname{font-family:var(--f-serif);font-weight:900;font-size:16px;line-height:1.2}
+.ptable .bcell .segs i{width:12px;height:10px}
+.ptable .unk{color:var(--card-muted);font-size:12px}
+.ptable .picked{background:rgba(148,100,16,.14)}
+.ptable th.picked .phead{border-color:#946410}
+.lot-card .note{display:block;margin:8px 0 0;font-size:12px;color:var(--card-muted)}
+.lot-card .note.strong{color:var(--card-ink);font-size:14px;font-weight:700}
+.solo .btn.pickbtn{background:var(--panel);color:var(--ink);border:2px solid var(--brass);font-weight:700}
+.pairs{margin:10px auto 6px;max-width:760px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--panel)}
+.pairs b{display:block;font-size:12px;letter-spacing:.12em;color:var(--muted);margin-bottom:4px}
+.pairs div{font-size:14px;line-height:1.55;padding:3px 0;border-top:1px solid var(--line)}
+.pairs div:nth-of-type(1){border-top:0}
+@media (max-width: 560px){
+  .fmP .seat{padding:6px 8px}
+  .fmP .seat .budget{font-size:20px}
+  .fmP .slots{margin-top:3px}
+  .fmP .slot{min-height:32px}
+  .fmP .slot .chipinfo .abars{display:none}
+  .fmP .lot-card{padding:8px 10px}
+  .ptable th,.ptable td{padding:4px 5px;font-size:14px}
+}
 @media (prefers-reduced-motion: reduce){ *{animation:none !important;transition:none !important} }
 </style>
 </head>
@@ -545,7 +579,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-
       <rect x="24" y="3" width="14" height="7" rx="1.5" transform="rotate(35 31 6.5)" fill="#c3271c"/>
       <path d="M30 10l7 10" stroke="#c3271c" stroke-width="3" stroke-linecap="round"/>
     </svg>
-    <b>盲拍球馆</b><small>BLIND LOT ARENA</small>
+    <b>盲拍球馆</b>
   </div>
   <div class="spacer"></div>
   <span class="pill hidden" id="hdr-room">房间 <span class="code" id="hdr-code"></span></span>
@@ -559,9 +593,8 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-
   <section class="screen" id="scr-home">
     <div class="home">
       <div class="hero">
-        <div class="kicker">TWO SEATS · ONE HUNDRED · FIVE SLOTS</div>
         <h1>盲拍<em>球馆</em></h1>
-        <p class="lead">两个人，各 100 美元，抢 5 个位置。主题默认开局随机抽（房主也可以自己选），看不见数据，有时连名字都看不见——只凭身高区间、位置、风格类型和球探看清的两项每 36 分钟效率出价；也可以名字公开、主题保密，靠出现过的人猜主题。每件都从 $1 起拍。拍完按真实赛季数据算 ESPN 梦幻积分，排出 PG、SG、SF、PF、C 五个首发，再打一轮七场四胜。</p>
+        <p class="lead">两个人各 100 美元拍 NBA 球员，凑满 5 人首发。拍完按真实赛季数据算梦幻积分，再打一轮七场四胜。</p>
         <div class="rules">
           <div class="rule"><b>$100</b>每人预算。出价可以“我要”，也可以花钱把人“送给对面”，钱付给对面</div>
           <div class="rule"><b>10 件</b>每件都会落到某一方，没人出价就归轮值的一方，最后 5 对 5</div>
@@ -596,7 +629,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-
       </div>
       <div class="room-score hidden" id="room-score"></div>
     </div>
-    <div class="section-label">THEME · 主题</div>
+    <div class="section-label">主题</div>
     <div class="pool-note"><b id="pool-count">0</b><span id="pool-text">个主题，默认开局时随机抽一个，房主也可以自己选。</span></div>
     <div id="theme-host">
       <div class="tm-switch">
@@ -609,12 +642,17 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-
       </div>
     </div>
     <div id="lobby-host">
-      <div class="section-label">MODE · 模式</div>
+      <div class="section-label">模式</div>
       <div class="modes">
-        <button class="mode" id="mode-R"><b>随机</b><p>开局时在盲身份、明牌盲序、藏主题里抽一个（自选主题时不抽藏主题），双方同时知道。</p></button>
-        <button class="mode" id="mode-A"><b>盲身份</b><p>只给身高区间、位置、风格类型和球探看清的两项每 36 分钟效率（另两项是问号），名字、出场时间和真实数据到最后才揭晓。</p></button>
-        <button class="mode" id="mode-B"><b>明牌盲序</b><p>名字、履历和计分赛季公开，但谁也不知道 10 件里后面还有谁。</p></button>
-        <button class="mode" id="mode-H"><b>藏主题</b><p id="mode-H-p">名字和照片公开，主题保密到最后；同一个人在不同主题里按不同赛季计分。</p></button>
+        <button class="mode" id="mode-R"><b>随机</b><p>在三种模式里随机抽一个</p></button>
+        <button class="mode" id="mode-A"><b>盲身份</b><p>只看身高、位置、类型和两项能力</p></button>
+        <button class="mode" id="mode-B"><b>明牌盲序</b><p>名字和履历公开，不知道后面还有谁</p></button>
+        <button class="mode" id="mode-H"><b>藏主题</b><p id="mode-H-p">名字公开，主题最后揭晓</p></button>
+      </div>
+      <div class="section-label">拍法</div>
+      <div class="modes">
+        <button class="mode" id="fm-C"><b>经典</b><p>10 件逐件拍，可以把人送给对面</p></button>
+        <button class="mode" id="fm-P"><b>二选一</b><p>5 轮，每轮两人，出价高的先挑一位</p></button>
       </div>
       <div class="start-row">
         <button class="btn primary" id="btn-start" disabled>开始拍卖</button>
@@ -622,7 +660,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-
       </div>
     </div>
     <div id="lobby-guest" class="guest-view hidden">
-      <div class="section-label">MODE · 房主设定</div>
+      <div class="section-label">房主设定</div>
       <div class="mode sel" id="guest-mode"><b></b><p></p></div>
       <div class="waiting" id="guest-wait"></div>
     </div>
@@ -635,13 +673,13 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-
       <section class="stage">
         <div class="stage-top">
           <div class="lotno"><small id="lot-theme">LOT</small><b id="lot-no">第 1 件</b></div>
-          <div class="clock" id="clock"><div class="cap">SHOT CLOCK</div><div class="num" id="clock-num">12</div><div class="bar-track"><div class="bar-fill" id="clock-bar"></div></div></div>
+          <div class="clock" id="clock" aria-label="剩余秒数"><div class="num" id="clock-num">12</div><div class="bar-track"><div class="bar-fill" id="clock-bar"></div></div></div>
         </div>
         <article class="lot-card" id="lot-card"></article>
         <div class="price-row" id="price-row"><span class="lab" id="price-lab">当前价</span><span class="val" id="price-val">$0</span><span class="leader none" id="price-leader"></span><span class="oc" id="price-oc"></span><span class="matchnote" id="price-match"></span><span class="decide" id="price-decide"></span></div>
         <div class="actions" id="actions">
           <div class="barstat" id="bar-stat"><b class="bclock" id="bar-clock-num">12</b><span id="bar-stat-text"></span><button class="btn passbtn" id="b-pass"><b>不跟</b><small id="pass-out"></small></button></div>
-          <div class="bid-row take"><span class="row-lab">我要<small>付给庄家</small></span>
+          <div class="bid-row take"><span class="row-lab" id="take-lab">我要<small>付给庄家</small></span>
             <button class="bid main" id="t1"><span class="amt"></span><span class="inc"></span><span class="out"></span></button>
             <button class="bid" id="t5"><span class="amt"></span><span class="inc"></span><span class="out"></span></button>
             <button class="bid" id="t10"><span class="amt"></span><span class="inc"></span><span class="out"></span></button>
@@ -677,6 +715,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-
     <div class="room-score hidden" id="res-score"></div>
     <div class="tally" id="tally"></div>
     <div class="deals hidden" id="deals"></div>
+    <div class="pairs hidden" id="pairs"></div>
     <div class="teams"><div class="team" id="team-l"></div><div class="vs">VS</div><div class="team" id="team-r"></div></div>
     <div class="odds" id="odds"></div>
     <div class="series2" id="series"></div>
@@ -723,6 +762,7 @@ const RULES = Object.freeze({
   homeGames: [0, 1, 4, 6], // games (0-based) hosted by the side that drew home court
   defaultCv: 0.35, // game-to-game spread used only if a player has no cv in the data
   introMs: 6000, openMs: 12000, bidMs: 8000, pickMs: 12000, autoMs: 2000, seqMs: 600, seqMaxMs: 3000, logMax: 5,
+  pairRounds: 5, pairOpenMs: 16000, chooseMs: 10000, shownMs: 2500, // 二选一: 5 rounds of two players
   // ESPN default points-league weights, applied to per-game season averages
   fantasy: Object.freeze({ PTS: 1, TPM: 1, FGM: 2, FGA: -1, FTM: 1, FTA: -1, REB: 1, AST: 2, STL: 4, BLK: 4, TOV: -2 }),
   lineup: Object.freeze(["PG", "SG", "SF", "PF", "C"]),
@@ -963,6 +1003,9 @@ function keyDeals(teams, res, sim, nameS) {
   const f1 = x => x.toFixed(1);
   const acq = r => {
     const e = r.P.ro || [], pr = e[1], how = e[3], who = nameS(r.s);
+    if (e[12] && how === "bid") return `${who} 花 $${pr} 先挑了${r.P.zh}，把${e[12]}留给对面，系列赛场均 ${f1(r.avg)} 分`;
+    if (e[12] && how === "free") return `${who} 没花钱先挑了${r.P.zh}，把${e[12]}留给对面，系列赛场均 ${f1(r.avg)} 分`;
+    if (how === "left") return `对面先挑，剩下的${r.P.zh}归${who}，系列赛场均 ${f1(r.avg)} 分`;
     if (how === "bid") return `${who} 花 $${pr} 拿下${r.P.zh}，系列赛场均 ${f1(r.avg)} 分`;
     if (how === "sent") return `${nameS(1 - r.s)} 花 $${pr} 把${r.P.zh}送给${who}，他在系列赛场均 ${f1(r.avg)} 分`;
     if (how === "free") return `${who} 没花钱拿到${r.P.zh}，系列赛场均 ${f1(r.avg)} 分`;
@@ -1062,6 +1105,51 @@ function drawDeck(pool, rng, free, opt) {
   return { lots: best.lots, tries: RULES.redrawTries, mustWin: best.mustWin };
 }
 
+// 二选一 pairs: regular themes pair the two players of the same primary position; 不限位置 themes pair by closest
+// position (sorted by position, neighbours paired). Round order and the A/B order inside a pair are shuffled.
+function makePairs(pool, lots, rng, free) {
+  const ix = p => RULES.lineup.indexOf(pool[p].pos);
+  let pairs = [];
+  if (!free) {
+    const by = {};
+    for (const p of lots) (by[pool[p].pos] = by[pool[p].pos] || []).push(p);
+    for (const pos of RULES.lineup) if (by[pos]) for (let i = 0; i + 1 < by[pos].length; i += 2) pairs.push([by[pos][i], by[pos][i + 1]]);
+  }
+  if (pairs.length !== RULES.pairRounds) { // 不限位置 (or an uneven regular deck): closest positions
+    const sorted = shuffleIdx(lots.length, rng).map(k => lots[k]).sort((a, b) => ix(a) - ix(b));
+    pairs = [];
+    for (let i = 0; i + 1 < sorted.length; i += 2) pairs.push([sorted[i], sorted[i + 1]]);
+  }
+  pairs = shuffleIdx(pairs.length, rng).map(k => pairs[k]);
+  return pairs.map(p => (rng() < 0.5 ? p : [p[1], p[0]]));
+}
+// must-win check for 二选一: only the 32 splits that take one player from each pair are possible
+function pairSplitResults(pool, order, opt) {
+  const out = [], n = order.length / 2;
+  for (let m = 0; m < 1 << n; m++) {
+    const A = [], B = []; let mask = 0;
+    for (let r = 0; r < n; r++) {
+      const a = 2 * r + ((m >> r) & 1), b = 2 * r + 1 - ((m >> r) & 1);
+      A.push(pool[order[a]]); B.push(pool[order[b]]); mask |= 1 << a;
+    }
+    const g = scoreGame([A, B], [0, 0], opt);
+    out.push({ mask, winner: g.winner, margin: Math.abs(g.totals[0] - g.totals[1]), pA: seriesOdds(g, [A, B]).pSeries });
+  }
+  return out;
+}
+function drawPairDeck(pool, rng, free, opt) {
+  let best = null;
+  for (let t = 1; t <= RULES.redrawTries; t++) {
+    const lots = free ? drawFree(pool, rng) : drawLots(pool, rng);
+    const order = makePairs(pool, lots, rng, free).flat();
+    const mw = mustWinLots(pool, order, pairSplitResults(pool, order, opt), opt);
+    if (!mw.length) return { lots: order, tries: t, mustWin: [] };
+    const score = Math.min(...mw.map(x => x.minMargin));
+    if (!best || score < best.score) best = { lots: order, score, mustWin: mw };
+  }
+  return { lots: best.lots, tries: RULES.redrawTries, mustWin: best.mustWin };
+}
+
 // ---- theme / mode draw (host only; r = uniform random in [0,1)) ----
 function pickTheme(ids, played, r, avoid) {
   let avail = ids.filter(id => !played.includes(id) && id !== avoid);
@@ -1081,7 +1169,7 @@ function resolveMode(md, r, noH) {
 // opponent, player is forced onto the opponent's roster); both kinds share one ascending price.
 // Equal all-in race: a side whose whole budget equals the current price may match it ("跟平");
 // if the lot ends matched, the on-the-clock side wins with its own bid's kind.
-const HOW_ZH = { bid: "拍得", sent: "被送", free: "白捡", auto: "自动分配" };
+const HOW_ZH = { bid: "拍得", sent: "被送", free: "白捡", auto: "自动分配", left: "挑剩" };
 function isFull(st, side) { return st.ro[side].length >= RULES.slots; }
 function sideName(st, side) { return st.nk[side] || (side === 0 ? "房主" : "对手"); }
 function pushLog(st, line) { st.lg.push(line); if (st.lg.length > RULES.logMax) st.lg = st.lg.slice(-RULES.logMax); }
@@ -1109,11 +1197,12 @@ function rumorOf(P, rng) {
 function maskBars(b, pair) { return b.split("").map((c, i) => c === "0" ? "0" : pair && pair.includes(i) ? c : "?").join(""); }
 function newGame(o, pool) {
   const rng = mulberry32(hashSeed("order|" + o.seed + "|" + o.gid));
-  const deck = drawDeck(pool, rng, !!o.free, o.opt || null);
+  const fm = o.fm === "P" ? "P" : "C";
+  const deck = fm === "P" ? drawPairDeck(pool, rng, !!o.free, o.opt || null) : drawDeck(pool, rng, !!o.free, o.opt || null);
   const srng = mulberry32(hashSeed("scout|" + o.seed + "|" + o.gid));
   const rrng = mulberry32(hashSeed("rumor|" + o.seed + "|" + o.gid));
   const s = {
-    gid: o.gid, th: o.th, md: ["B", "H"].includes(o.md) ? o.md : "A", ev: !!o.ev,
+    gid: o.gid, th: o.th, md: ["B", "H"].includes(o.md) ? o.md : "A", ev: !!o.ev, fm, ch: -1, cpr: 0, to: false,
     rm: deck.lots.map(pi => rumorOf(pool[pi], rrng)), nk: [o.nk[0] || "", o.nk[1] || ""], first: o.first === 1 ? 1 : 0,
     order: deck.lots, sc: deck.lots.map(pi => scoutPair(pool[pi], srng)), tries: deck.tries, li: -1, ph: "intro", oc: -1, pr: 0, ld: -1, kd: "", mt: -1, mk: "", so: -1, ps: [false, false], as: -1, an: 0, ms: RULES.introMs,
     bu: [RULES.budget, RULES.budget], ro: [[], []], lg: [], sq: 1, ak: 0
@@ -1128,7 +1217,97 @@ function autoSeq(s) {
   if (!(s.as >= 0)) { s.as = left > 1 ? s.li : -1; s.an = left; }
   s.ms = s.as >= 0 ? Math.min(RULES.seqMs, Math.floor(RULES.seqMaxMs / s.an)) : RULES.autoMs;
 }
+// ===== 二选一: li = round (0..4); the round's cards are order[2*li] (A) and order[2*li+1] (B) =====
+function pairLabel(s, pool, k) { return rosterLabel(pool[s.order[k]], s.md); }
+function pairOpen(s, pool) {
+  s.li++; s.sq++; s.pr = 0; s.ld = -1; s.kd = ""; s.mt = -1; s.mk = ""; s.so = -1; s.ps = [false, false]; s.ch = -1; s.cpr = 0; s.to = false;
+  if (s.li >= RULES.pairRounds) { s.ph = "reveal"; s.ms = 0; s.oc = -1; pushLog(s, "5 轮挑完，揭晓阵容"); return s; }
+  s.oc = (s.first + s.li) % 2;
+  const c0 = s.bu[0] >= RULES.startPrice, c1 = s.bu[1] >= RULES.startPrice;
+  if (!c0 && !c1) { pushLog(s, `双方都没钱了，第 ${s.li + 1} 轮由 ${sideName(s, s.oc)} 先挑`); return pairChoose(s, s.oc, 0); }
+  s.ph = "lot"; s.ms = RULES.pairOpenMs;
+  return s;
+}
+// w picks first; price is paid to the bank now
+function pairChoose(s, w, price) {
+  if (price > 0) s.bu[w] -= price;
+  s.ph = "choose"; s.so = w; s.cpr = price; s.ms = RULES.chooseMs; s.sq++;
+  return s;
+}
+function pairResolve(s) {
+  let w = s.ld;
+  if (s.mt >= 0) { w = s.oc; pushLog(s, `同价 $${s.pr}，按本轮轮值方 ${sideName(s, w)} 先挑`); }
+  return pairChoose(s, w, s.pr);
+}
+function pairPick(s, pool, side, j, timedOut) {
+  const a = 2 * s.li + j, b = 2 * s.li + 1 - j, rd = s.li + 1;
+  s.ro[side].push({ pi: s.order[a], ln: a + 1, pr: s.cpr, how: s.cpr > 0 ? "bid" : "free", by: s.cpr > 0 ? side : -1, rd, pt: s.order[b] });
+  s.ro[1 - side].push({ pi: s.order[b], ln: b + 1, pr: 0, how: "left", by: -1, rd, pt: s.order[a] });
+  const AB = j ? "B" : "A";
+  pushLog(s, `${sideName(s, side)} ${s.cpr > 0 ? "花 $" + s.cpr + " " : "没花钱"}${timedOut ? "超时，默认" : ""}先挑了 ${AB}（${pairLabel(s, pool, a)}），${pairLabel(s, pool, b)} 留给 ${sideName(s, 1 - side)}`);
+  s.ch = j; s.to = !!timedOut; s.ph = "shown"; s.ms = RULES.shownMs; s.sq++;
+  return s;
+}
+function pairValidate(st, side, act) {
+  if (st.ph === "lot") {
+    const ps = st.ps || [false, false];
+    if (act.type === "pass") {
+      if (ps[side]) return "你已经放弃这一轮";
+      if (st.ld === side) return "你领先，不能放弃";
+      if (st.mt === side) return "你已跟平，只能等结果";
+      return "";
+    }
+    if (act.type !== "take") return "二选一只能出价先挑";
+    if (ps[side]) return "你已经放弃这一轮";
+    const a = act.amount;
+    if (!Number.isInteger(a)) return "请输入整数金额";
+    if (a > st.bu[side]) return `你只有 $${st.bu[side]}`;
+    if (st.mt >= 0) return side !== st.ld ? "你已经跟平，等结果" : a < st.pr + 1 ? `出价至少 $${st.pr + 1}` : "";
+    if (st.ld === side) return "你已经领先";
+    if (canMatch(st, side) && a === st.pr) return "";
+    if (a < lotMin(st)) return `出价至少 $${lotMin(st)}`;
+    return "";
+  }
+  if (st.ph === "choose") {
+    if (side !== st.so) return "现在是对方在挑";
+    return act.type === "pick" && (act.amount === 0 || act.amount === 1) ? "" : "现在只能挑 A 或 B";
+  }
+  return "现在不能操作";
+}
+function pairApply(st, side, act, pool) {
+  const s = cloneState(st);
+  if (s.ph === "choose") return pairPick(s, pool, side, act.amount, false);
+  if (act.type === "pass") {
+    s.ps = (s.ps || [false, false]).slice(); s.ps[side] = true; s.sq++;
+    pushLog(s, `${sideName(s, side)} 已放弃`);
+    if (s.ld >= 0) return pairResolve(s);
+    if (s.ps[0] && s.ps[1]) { pushLog(s, `双方都放弃，${sideName(s, s.oc)} 免费先挑`); return pairChoose(s, s.oc, 0); }
+    return s;
+  }
+  if (s.mt < 0 && canMatch(s, side) && act.amount === s.pr) {
+    s.mt = side; s.mk = "take"; s.ms = RULES.bidMs; s.sq++;
+    pushLog(s, `${sideName(s, side)} 全部身家 $${s.pr} 跟平`);
+    if (s.bu[s.ld] < s.pr + 1) return pairResolve(s);
+    return s;
+  }
+  s.pr = act.amount; s.ld = side; s.kd = "take"; s.mt = -1; s.mk = ""; s.ms = RULES.bidMs; s.sq++;
+  pushLog(s, `${sideName(s, side)} 出 $${act.amount} 要先挑`);
+  const o = 1 - side;
+  if ((s.bu[o] < s.pr + 1 && s.bu[o] !== s.pr) || (s.ps && s.ps[o])) return pairResolve(s);
+  return s;
+}
+function pairTick(s, pool) { // s is a clone whose clock ran out
+  if (s.ph === "intro" || s.ph === "shown") return pairOpen(s, pool);
+  if (s.ph === "lot") {
+    if (s.ld >= 0) return pairResolve(s);
+    pushLog(s, `无人出价，${sideName(s, s.oc)} 免费先挑`);
+    return pairChoose(s, s.oc, 0);
+  }
+  if (s.ph === "choose") return pairPick(s, pool, s.so, 0, true); // timeout: A
+  return s;
+}
 function openLot(s, pool) { // mutates s (callers pass a clone)
+  if (s.fm === "P") return pairOpen(s, pool);
   s.li++; s.sq++; s.pr = 0; s.ld = -1; s.kd = ""; s.mt = -1; s.mk = ""; s.so = -1; s.ps = [false, false];
   if (s.li >= s.order.length) { s.ph = "reveal"; s.ms = 0; s.oc = -1; pushLog(s, "10 件拍完，揭晓阵容"); return s; }
   s.oc = (s.first + s.li) % 2;
@@ -1169,6 +1348,7 @@ function resolveBid(s, pool) {
 function validateAction(st, side, act, pool) {
   if (side !== 0 && side !== 1) return "无效身份";
   if (!act || typeof act.type !== "string") return "无效操作";
+  if (st.fm === "P") return pairValidate(st, side, act);
   if (st.ph === "lot") {
     const ps = st.ps || [false, false];
     if (act.type === "pass") { // 不跟: give up this lot (never the current leader, never the side that matched)
@@ -1201,6 +1381,7 @@ function validateAction(st, side, act, pool) {
 }
 function applyAction(st, side, act, pool) {
   if (validateAction(st, side, act, pool)) return st;
+  if (st.fm === "P") return pairApply(st, side, act, pool);
   const s = cloneState(st);
   if (s.ph === "pick") {
     if (act.type === "keep") { pushLog(s, `${sideName(s, side)} 选择要`); return assignLot(s, pool, side, "free", -1, 0); }
@@ -1228,10 +1409,11 @@ function applyAction(st, side, act, pool) {
   return s;
 }
 function tick(st, dt, pool) {
-  if (!["intro", "lot", "pick", "auto"].includes(st.ph)) return st;
+  if (!["intro", "lot", "pick", "auto", "choose", "shown"].includes(st.ph)) return st;
   const s = cloneState(st);
   s.ms = Math.max(0, s.ms - dt);
   if (s.ms > 0) return s;
+  if (s.fm === "P") return pairTick(s, pool);
   if (s.ph === "intro") return openLot(s, pool);
   if (s.ph === "lot") {
     if (s.ld >= 0) return resolveBid(s, pool);
@@ -1256,9 +1438,18 @@ function canonPos(P) {
   return { pos: set[0], alt: set.slice(1) };
 }
 function lotView(st, pool) {
+  if (st.fm === "P") { // two cards; ch = the card picked (shown phase), to = picked by timeout
+    if (!["lot", "choose", "shown"].includes(st.ph) || st.li < 0 || st.li >= RULES.pairRounds) return null;
+    return { two: 1, c: [cardView(st, pool, 2 * st.li), cardView(st, pool, 2 * st.li + 1)], ch: st.ph === "shown" ? st.ch : -1, to: st.ph === "shown" && st.to ? 1 : 0 };
+  }
   const P = currentPlayer(st, pool);
   if (!P || !["lot", "pick", "auto"].includes(st.ph)) return null;
-  if (st.md === "A") return { a: 1, hb: P.bc.hb, pos: P.pos, alt: blindAlt(P), k: P.bc.k, b: maskBars(P.bc.b, st.sc[st.li]), r: (st.rm && st.rm[st.li]) || "" };
+  return cardView(st, pool, st.li);
+}
+// one player's card as the mode allows (k = index into order)
+function cardView(st, pool, k) {
+  const P = pool[st.order[k]];
+  if (st.md === "A") return { a: 1, hb: P.bc.hb, pos: P.pos, alt: blindAlt(P), k: P.bc.k, b: maskBars(P.bc.b, st.sc[k]), r: (st.rm && st.rm[k]) || "" };
   if (st.md === "H") { // theme hidden: identity only and identical in every theme (no draft, origin, clues, season, team)
     const cp = canonPos(P);
     return { a: 2, h: P.h, pos: cp.pos, alt: cp.alt, nm: P.zh, en: P.en, pc: P.pc || "", tg: tagView(P, true) };
@@ -1267,22 +1458,24 @@ function lotView(st, pool) {
   return { h: P.h, pos: P.pos, alt: (P.alt || []).slice(), dr: P.dr, fr: P.fr, c: P.c.slice(0, 2), nm: P.zh, en: P.en, pc: P.pc || "", tg: tagView(P, false),
     ss: P.sl || "", sr: st.ev ? "e" : "b" };
 }
-// roster entry: [lot#, price, label, how, payer, pos, "alt alt", previewSlot, previewFit%, style type, bars as scouted ("?" = unseen), photo code (open modes)]
+// roster entry: [lot#, price, label, how, payer, pos, "alt alt", previewSlot, previewFit%, style type, bars as scouted ("?" = unseen), photo code (open modes),
+//   二选一 only: label of the other player of that round, round#]
 // In blind mode the preview only uses what the blind card shows (position + shown alts, no exact height).
-function rosterView(list, pool, md, sc) {
+function rosterView(list, pool, md, sc, named) {
+  const lab = P => named ? P.zh : rosterLabel(P, md);
   const team = list.map(e => md === "B" ? pool[e.pi] : md === "H" ? { ...canonPos(pool[e.pi]), h: pool[e.pi].h } : { pos: pool[e.pi].pos, alt: blindAlt(pool[e.pi]) });
   const pv = previewLineup(team);
   return list.map((e, i) => {
     const s = pv.find(x => x.i === i);
     const bc = pool[e.pi].bc;
-    return [e.ln, e.pr, rosterLabel(pool[e.pi], md), e.how, e.by, team[i].pos, (team[i].alt || []).join(" "), s ? s.slot : "", s ? Math.round(s.fit * 100) : 0, md === "H" ? "" : bc.k, md === "H" ? "????" : maskBars(bc.b, sc && sc[e.ln - 1]), md !== "A" ? pool[e.pi].pc || "" : ""];
+    return [e.ln, e.pr, lab(pool[e.pi]), e.how, e.by, team[i].pos, (team[i].alt || []).join(" "), s ? s.slot : "", s ? Math.round(s.fit * 100) : 0, md === "H" ? "" : bc.k, md === "H" ? "????" : maskBars(bc.b, sc && sc[e.ln - 1]), md !== "A" ? pool[e.pi].pc || "" : ""].concat(e.rd ? [lab(pool[e.pt]), e.rd] : []);
   });
 }
 function publicView(st, pool, extra) {
   return Object.assign({
-    ph: st.ph, gid: st.gid, th: st.md === "H" && st.ph !== "reveal" ? null : st.th, md: st.md, ln: st.li + 1, lot: lotView(st, pool),
+    ph: st.ph, gid: st.gid, th: st.md === "H" && st.ph !== "reveal" ? null : st.th, md: st.md, fm: st.fm === "P" ? "P" : "C", ln: st.li + 1, lot: lotView(st, pool),
     oc: st.oc, pr: st.pr, ld: st.ld, kd: st.kd, mt: st.mt, mk: st.mk, so: st.so, ps: (st.ps || [false, false]).slice(), as: st.as >= 0 ? st.as : -1, an: st.an || 0, ms: Math.round(st.ms), bu: st.bu.slice(),
-    ro: st.ro.map(l => rosterView(l, pool, st.md, st.sc)),
+    ro: st.ro.map(l => rosterView(l, pool, st.md, st.sc, st.ph === "reveal")),
     lg: st.lg.slice(), sq: st.sq, ak: st.ak, nk: st.nk.slice(),
     rv: st.ph === "reveal" ? { ids: st.ro.map(l => l.map(e => e.pi)), sd: st.sd || "", hc: st.sd ? homeSide(st.sd) : 0 } : null
   }, extra || {});
@@ -1303,6 +1496,11 @@ function cleanPc(x) {
 }
 function sanitizeLot(L) {
   if (!L || typeof L !== "object") return null;
+  if (L.two === 1) { // 二选一: exactly two cards of the same kind
+    const c = Array.isArray(L.c) ? L.c.slice(0, 2).map(sanitizeLot) : [];
+    if (c.length !== 2 || !c[0] || !c[1] || c[0].two || c[1].two || c[0].a !== c[1].a) return null;
+    return { two: 1, c, ch: L.ch === 0 || L.ch === 1 ? L.ch : -1, to: L.to === 1 ? 1 : 0 };
+  }
   const pos = POS_ZH[L.pos] ? L.pos : "";
   const alt = Array.isArray(L.alt) ? L.alt.slice(0, 2).filter(x => POS_ZH[x]) : [];
   if (L.a === 1) {
@@ -1320,7 +1518,7 @@ function sanitizeLot(L) {
 }
 function sanitizeG(g) {
   if (!g || typeof g !== "object") return null;
-  const ph = ["lobby", "intro", "lot", "pick", "auto", "reveal"].includes(g.ph) ? g.ph : null;
+  const ph = ["lobby", "intro", "lot", "pick", "auto", "choose", "shown", "reveal"].includes(g.ph) ? g.ph : null;
   if (!ph) return null;
   const out = {
     ph, th: typeof g.th === "string" && THEME_BY_ID[g.th] ? g.th : null, md: ["A", "B", "H", "R"].includes(g.md) ? g.md : "R",
@@ -1328,6 +1526,7 @@ function sanitizeG(g) {
     gp: str(g.gp, 32), gid: str(g.gid, 16), sq: isInt(g.sq, 0, 1e9) ? g.sq : 0, ak: isInt(g.ak, 0, 1e12) ? g.ak : 0, pa: g.pa === true,
     np: isInt(g.np, 0, 999) ? g.np : 0
   };
+  out.fm = g.fm === "P" ? "P" : "C";
   out.rj = g.rj && typeof g.rj === "object" && isInt(g.rj.seq, 1, 1e12) ? { seq: g.rj.seq, why: str(g.rj.why, 24) } : null;
   out.rs = g.rs && typeof g.rs === "object" && Array.isArray(g.rs.w) && isInt(g.rs.w[0], 0, 999) && isInt(g.rs.w[1], 0, 999)
     ? { w: [g.rs.w[0], g.rs.w[1]], last: typeof g.rs.last === "string" && /^[a-z0-9]{0,16}$/.test(g.rs.last) ? g.rs.last : "" } : null;
@@ -1356,11 +1555,12 @@ function sanitizeG(g) {
     .map(e => (Array.isArray(e) ? [isInt(e[0], 1, 99) ? e[0] : 0, isInt(e[1], 0, TOTAL) ? e[1] : 0, str(e[2], 24),
       HOW_ZH[e[3]] ? e[3] : "auto", [-1, 0, 1].includes(e[4]) ? e[4] : -1, POS_ZH[e[5]] ? e[5] : "",
       str(e[6], 12).split(" ").filter(x => POS_ZH[x]).join(" "), POS_ZH[e[7]] ? e[7] : "", isInt(e[8], 0, 100) ? e[8] : 0,
-      TYPE_ZH[e[9]] ? e[9] : "", /^[0-3?]{4}$/.test(e[10]) ? e[10] : "????", cleanPc(e[11])]
+      TYPE_ZH[e[9]] ? e[9] : "", /^[0-3?]{4}$/.test(e[10]) ? e[10] : "????", cleanPc(e[11])].concat(isInt(e[13], 1, 5) ? [str(e[12], 24), e[13]] : [])
       : [0, 0, "", "auto", -1, "", "", "", 0, "", "????", ""])));
   out.lg = Array.isArray(g.lg) ? g.lg.slice(-6).map(x => str(x, 80)) : [];
   out.lot = sanitizeLot(g.lot);
-  if (["lot", "pick", "auto"].includes(ph) && !out.lot) return null;
+  if (["lot", "pick", "auto", "choose", "shown"].includes(ph) && !out.lot) return null;
+  if (["choose", "shown"].includes(ph) && (out.fm !== "P" || !out.lot.two)) return null;
   out.rv = null;
   if (ph === "reveal" && g.rv && typeof g.rv === "object" && Array.isArray(g.rv.ids)) {
     const n = THEME_BY_ID[out.th].players.length;
@@ -1373,6 +1573,11 @@ function viewCanMatch(V, side) { return V.ph === "lot" && V.ld >= 0 && V.ld !== 
 function viewValidate(V, side, act) {
   if (side !== 0 && side !== 1) return "观战中不能操作";
   if (V.pa) return "计时暂停中";
+  if (V.fm === "P") {
+    if (V.ph === "choose") return side !== V.so ? "现在是对方在挑" : act.type === "pick" && (act.amount === 0 || act.amount === 1) ? "" : "现在只能挑 A 或 B";
+    if (V.ph === "lot" && act.type === "send") return "二选一只能出价先挑";
+    if (V.ph !== "lot") return "现在不能操作";
+  }
   if (V.ph === "lot") {
     const ps = V.ps || [false, false];
     if (act.type === "pass") return ps[side] ? "你已经放弃这一件" : V.ld === side ? "你领先，不能放弃" : V.mt === side ? "你已跟平，只能等结果" : "";
@@ -1588,7 +1793,7 @@ const S = {
   uid: randId(10), tab: randId(6), nick: "", code: "", role: null, transport: null, conn: "", connErr: "", offs: [], resumed: false,
   hb: 0, peers: [],
   // host
-  st: null, lobby: { md: "R", tm: "R", th: "", q: "" }, played: [], gp: null, gNick: "", guests: [], hbSeen: {}, guestPresent: false,
+  st: null, lobby: { md: "R", tm: "R", th: "", q: "", fm: "C" }, played: [], gp: null, gNick: "", guests: [], hbSeen: {}, guestPresent: false,
   lastPubAt: 0, lastPubSq: -1, lastRenderSq: -1, lastHbAt: 0, rej: null,
   score: { g: "", w: [0, 0], last: "" }, ready: { h: "", g: "" }, // room score for the current pair; rematch flags (per gid)
   // guest
@@ -1603,12 +1808,12 @@ function currentView() {
     const rs = S.gp && S.score.g === S.gp ? { w: S.score.w.slice(), last: S.score.last } : null;
     if (S.st) return publicView(S.st, poolOf(S.st.th), { gp: S.gp || "", pa: S.st.ph !== "reveal" && !S.guestPresent, np: S.played.length, rj: S.rej, rs,
       rd: S.st.ph === "reveal" ? [S.ready.h === S.st.gid ? 1 : 0, S.ready.g === S.st.gid ? 1 : 0] : null });
-    return { ph: "lobby", th: null, md: S.lobby.md, tm: S.lobby.tm, ct: S.lobby.tm === "P" ? S.lobby.th : "", nk: [S.nick, S.gNick], gp: S.gp || "", gid: "", sq: 0, ak: 0, pa: false, np: S.played.length, rs };
+    return { ph: "lobby", th: null, md: S.lobby.md, fm: S.lobby.fm, tm: S.lobby.tm, ct: S.lobby.tm === "P" ? S.lobby.th : "", nk: [S.nick, S.gNick], gp: S.gp || "", gid: "", sq: 0, ak: 0, pa: false, np: S.played.length, rs };
   }
   return S.hostG;
 }
 function mySide(V) { if (S.role === "host") return 0; return V && V.gp && V.gp === S.uid ? 1 : -1; }
-const isPlaying = V => !!V && ["intro", "lot", "pick", "auto"].includes(V.ph);
+const isPlaying = V => !!V && ["intro", "lot", "pick", "auto", "choose", "shown"].includes(V.ph);
 
 function myPresence() {
   const base = { v: 2, app: APP, code: S.code, uid: S.uid, tab: S.tab, nick: S.nick, role: S.role, hb: S.hb, g: null, act: null };
@@ -1631,7 +1836,7 @@ function saveSeat() {
   if (!S.role || !S.code) return;
   if (S.resumed && Date.now() - S.resumedAt < 4000) return; // wait until no other live page claims this seat
   const rec = { v: 1, role: S.role, code: S.code, uid: S.uid, nick: S.nick, at: Date.now(), backend: BACKEND };
-  if (S.role === "host") Object.assign(rec, { st: S.st, lobby: { md: S.lobby.md, tm: S.lobby.tm, th: S.lobby.th }, played: S.played, gp: S.gp, gNick: S.gNick, score: S.score, ready: S.ready });
+  if (S.role === "host") Object.assign(rec, { st: S.st, lobby: { md: S.lobby.md, tm: S.lobby.tm, th: S.lobby.th, fm: S.lobby.fm }, played: S.played, gp: S.gp, gNick: S.gNick, score: S.score, ready: S.ready });
   else { rec.actSeq = S.actSeq; rec.rd = S.myReady; }
   const body = JSON.stringify({ ...rec, at: 0 });
   if (body === S.savedBody && Date.now() - (S.savedAt || 0) < 60000) return; // unchanged: refresh the timestamp once a minute
@@ -1708,7 +1913,9 @@ function refreshGuestPresence(now) {
 }
 // why an action is stale relative to the state it was meant for (seen = what the player's screen showed); "" = fine
 function staleReason(st, seen, type) {
-  if (!seen || seen.gid !== st.gid || seen.ln !== st.li + 1) return "这一件已经结束，请看新的一件";
+  if (!seen || seen.gid !== st.gid || seen.ln !== st.li + 1) return st.fm === "P" ? "这一轮已经结束" : "这一件已经结束，请看新的一件";
+  if (type === "pick" && st.ph !== "choose") return "已经挑过了";
+  if (type !== "pick" && st.fm === "P" && st.ph !== "lot") return "出价已经结束";
   if (type === "pass" && (seen.pr !== st.pr || seen.ld !== st.ld || seen.kd !== st.kd || seen.mt !== st.mt)) return "价格已变，请重新决定";
   return "";
 }
@@ -1799,9 +2006,9 @@ async function enterRoom(role, code, rec) {
   S.hostG = null; S.hostSeen = false; S.hostGone = false; S.hostAt = Date.now(); S.myAct = null; S.rej = null; S.lastRj = 0;
   S.resumed = !!rec; S.resumedAt = Date.now(); S.savedBody = "";
   S.score = { g: "", w: [0, 0], last: "" }; S.ready = { h: "", g: "" }; S.myReady = ""; S.keptResult = null; S.keptAck = false; S.shownGid = ""; S.seqHold = null;
-  S.lobby = { md: "R", tm: "R", th: "", q: "" }; S.actSeq = 0;
+  S.lobby = { md: "R", tm: "R", th: "", q: "", fm: "C" }; S.actSeq = 0;
   if (rec && role === "host") { // restore the lobby or the running game, paused until the guest is back
-    S.lobby = { md: rec.lobby?.md || "R", tm: rec.lobby?.tm || "R", th: rec.lobby?.th || "", q: "" };
+    S.lobby = { md: rec.lobby?.md || "R", tm: rec.lobby?.tm || "R", th: rec.lobby?.th || "", q: "", fm: rec.lobby?.fm === "P" ? "P" : "C" };
     S.played = Array.isArray(rec.played) ? rec.played.filter(id => THEME_BY_ID[id]) : [];
     S.gp = rec.gp || null; S.gNick = rec.gNick || "";
     const sc = rec.score;
@@ -1832,7 +2039,7 @@ function hostStart(keepMd, avoid) {
   if (S.lobby.tm === "P" && !THEME_BY_ID[S.lobby.th]) { $("lobby-msg").textContent = "先在列表里选一个主题"; return; }
   const th = S.lobby.tm === "P" ? S.lobby.th : pickTheme(THEMES.map(t => t.id), S.played, rand01(), avoid);
   const md = keepMd || resolveMode(S.lobby.md, rand01(), S.lobby.tm === "P");
-  S.st = newGame({ gid: randId(6), th, md, seed: randId(10), first: rand01() < 0.5 ? 0 : 1, free: !!THEME_BY_ID[th].free, opt: themeOpt(THEME_BY_ID[th]), nk: [S.nick, S.gNick], ev: !!THEME_BY_ID[th].event }, poolOf(th));
+  S.st = newGame({ gid: randId(6), th, md, seed: randId(10), first: rand01() < 0.5 ? 0 : 1, free: !!THEME_BY_ID[th].free, opt: themeOpt(THEME_BY_ID[th]), nk: [S.nick, S.gNick], ev: !!THEME_BY_ID[th].event, fm: S.lobby.fm }, poolOf(th));
   setDeadline(S.st.ms, false);
   publish(); render();
 }
@@ -1951,7 +2158,7 @@ function avatar(size, opts, cls) {
   return box;
 }
 
-const MODE_DESC = { A: "只看身高区间、位置、风格类型，和球探看清的两项每 36 分钟效率", B: "名字、履历和计分赛季公开，但 10 件里后面还有谁不知道", H: "名字和照片公开，主题保密到最后，靠出现过的人猜主题", R: "开局时在可用的模式里随机抽一个" };
+const MODE_DESC = { A: "只看身高、位置、类型和两项能力", B: "名字和履历公开，不知道后面还有谁", H: "名字公开，主题最后揭晓", R: "在可用的模式里随机抽一个" };
 
 function show(id) { for (const s of ["home", "lobby", "game", "result"]) $("scr-" + s).classList.toggle("hidden", s !== id); if (id !== "game") document.documentElement.style.setProperty("--bidbar-h", "0px"); }
 function setHomeMsg(t, err) { const m = $("home-msg"); m.textContent = t; m.className = "msg" + (err ? "" : " ok"); }
@@ -2037,8 +2244,9 @@ function renderLobby(V) {
   if (isHost) {
     if (S.lobby.tm === "P" && S.lobby.md === "H") S.lobby.md = "R"; // 藏主题 needs a random theme
     for (const m of ["R", "A", "B", "H"]) $("mode-" + m).classList.toggle("sel", S.lobby.md === m);
+    for (const m of ["C", "P"]) $("fm-" + m).classList.toggle("sel", S.lobby.fm === m);
     $("mode-H").disabled = S.lobby.tm === "P";
-    $("mode-H-p").textContent = S.lobby.tm === "P" ? "自选主题时不能用：主题已经被房主选定，藏不住。" : "名字和照片公开，主题保密到最后；同一个人在不同主题里按不同赛季计分。";
+    $("mode-H-p").textContent = S.lobby.tm === "P" ? "自选主题时不能用" : "名字公开，主题最后揭晓";
     $("btn-start").disabled = !S.guestPresent;
     const needPick = S.lobby.tm === "P" && !THEME_BY_ID[S.lobby.th];
     $("btn-start").disabled = !S.guestPresent || needPick;
@@ -2050,7 +2258,7 @@ function renderLobby(V) {
       $("guest-wait").textContent = `正在寻找房间 ${S.code}…（房主需要先创建房间）`;
       return;
     }
-    gm.querySelector("b").textContent = MODE_ZH[V.md];
+    gm.querySelector("b").textContent = `${MODE_ZH[V.md]} · ${V.fm === "P" ? "二选一" : "经典"}`;
     gm.querySelector("p").textContent = MODE_DESC[V.md] + (V.tm === "P" && V.ct ? `。主题：${THEME_BY_ID[V.ct].name}` : "。主题开局时随机揭晓。");
     $("guest-wait").textContent = V.gp === S.uid ? "已入座，等房主开始拍卖" : V.gp ? "房间已满，你在观战" : "正在入座…";
   }
@@ -2110,7 +2318,7 @@ function renderSeat(node, V, s, me) {
   node.appendChild(bud);
   const left = RULES.slots - V.ro[s].length;
   node.appendChild(el("div", "maxbid", left > 0 ? `空位 ${left} · 最多可出 $${V.bu[s]}` : "阵容已满"));
-  if (V.ph === "lot" && V.ld === s) node.appendChild(el("span", "state-chip lead", V.kd === "send" ? "领先 · 要送走" : "领先 · 要他"));
+  if (V.ph === "lot" && V.ld === s) node.appendChild(el("span", "state-chip lead", V.fm === "P" ? "领先" : V.kd === "send" ? "领先 · 要送走" : "领先 · 要他"));
   else if (V.ph === "lot" && V.oc === s && V.ld < 0) node.appendChild(el("span", "state-chip out", "没人出价就归我"));
   else if (V.ph === "pick" && V.so === s) node.appendChild(el("span", "state-chip lead", "免费选要不要"));
   // five position slots, filled by the host's fit-only preview (no hidden stats involved)
@@ -2156,7 +2364,7 @@ function renderIntroCard(V) {
   const T = V.th ? THEME_BY_ID[V.th] : null;
   const box = el("div", "intro-card");
   if (!T) { // 藏主题
-    box.appendChild(el("div", "kick", "本局主题 · TONIGHT'S THEME"));
+    box.appendChild(el("div", "kick", "本局主题"));
     box.appendChild(el("div", "tname hidden-theme", "主题保密"));
     box.appendChild(el("p", "tdesc", "球员名字和照片公开，主题到最后才揭晓。赛事主题按那一季的数据计分，其他主题按球员最好的一季——同一个人在不同主题里值不同的钱，看前面出现过谁来猜。"));
     const m = el("div", "tmode"); m.appendChild(document.createTextNode(MODE_ZH[V.md])); m.appendChild(el("small", null, MODE_DESC.H)); box.appendChild(m);
@@ -2164,7 +2372,7 @@ function renderIntroCard(V) {
     card.appendChild(box);
     return;
   }
-  box.appendChild(el("div", "kick", "本局主题 · TONIGHT'S THEME"));
+  box.appendChild(el("div", "kick", "本局主题"));
   box.appendChild(el("div", "tname", T.name));
   box.appendChild(el("p", "tdesc", T.desc));
   const m = el("div", "tmode"); m.appendChild(document.createTextNode(MODE_ZH[V.md] + " · " + T.sub)); m.appendChild(el("small", null, MODE_DESC[V.md]));
@@ -2230,6 +2438,70 @@ function renderSeqCard(V, me) {
   if (!V.done && V.lot) row(V.ln, V.so, V.lot.a === 1 ? `${V.lot.hb || "?"} · ${V.lot.pos}` : V.lot.nm, V.lot.pc, true);
   card.appendChild(box);
 }
+// 二选一: both cards in one table so every clue sits on the same row; tap a column head for the full card
+function pairRows(L) {
+  const rows = [];
+  const c = L.c;
+  const pos = x => [x.pos, ...(x.alt || [])].join("/");
+  if (c[0].a === 1) {
+    rows.push(["身高", c.map(x => x.hb ? x.hb + " cm" : "?")], ["位置", c.map(pos)], ["风格", c.map(x => TYPE_SHORT[x.k] || "?")]);
+    BAR_LABELS.forEach((lab, i) => rows.push([lab, c.map(x => ({ bar: x.b[i] }))]));
+    if (c.some(x => x.r)) rows.push(["传闻", c.map(x => x.r ? RUMOR_ZH[x.r] : "—")]);
+  } else {
+    rows.push(["身高", c.map(x => x.h ? x.h + " cm" : "—")], ["位置", c.map(pos)]);
+    if (c[0].a !== 2) rows.push(["赛季", c.map(x => x.ss ? x.ss + (x.sr === "e" ? "（本主题）" : "（最佳）") : "—")]);
+    rows.push(["荣誉", c.map(x => (x.tg && x.tg.h.length ? x.tg.h.slice(0, 2).map(honorText).join(" ") : "—"))]);
+  }
+  return rows;
+}
+function barCell(v) {
+  const td = el("td", "bcell");
+  if (v === "?") { td.textContent = "？没看清"; td.classList.add("unk"); return td; }
+  if (v === "0") { td.textContent = "无数据"; td.classList.add("unk"); return td; }
+  const lv = +v, segs = el("span", "segs");
+  for (let k = 1; k <= 3; k++) segs.appendChild(el("i", k <= lv ? "on" : ""));
+  td.appendChild(segs); td.appendChild(document.createTextNode(" " + ["", "低", "中", "高"][lv]));
+  return td;
+}
+function cardText(x) {
+  if (x.a === 1) return `身高 ${x.hb} cm · ${[x.pos, ...(x.alt || [])].join("/")} · ${TYPE_ZH[x.k] || ""} · ${x.b.split("").map((v, i) => BAR_LABELS[i] + (v === "?" ? "没看清" : v === "0" ? "无数据" : ["", "低", "中", "高"][+v])).join("，")}${x.r ? " · 传闻：" + RUMOR_ZH[x.r] : ""}`;
+  const parts = [`${x.nm}（${x.en}）`, x.h ? x.h + " cm" : "", [x.pos, ...(x.alt || [])].join("/")];
+  if (x.dr) parts.push(draftText(x.dr)); if (x.fr) parts.push(x.fr);
+  if (x.ss) parts.push("计分赛季 " + x.ss);
+  if (x.tg && x.tg.n.length) parts.push("外号 " + x.tg.n.join(" / "));
+  if (x.tg && x.tg.h.length) parts.push(x.tg.h.map(honorText).join("、"));
+  for (const c of x.c || []) if (c) parts.push(c);
+  return parts.filter(Boolean).join(" · ");
+}
+function renderPairCard(V, me) {
+  const card = $("lot-card"), L = V.lot;
+  const key = "pair:" + V.gid + ":" + V.ln + ":" + V.ph + ":" + L.ch;
+  if (card.dataset.key === key) return;
+  card.dataset.key = key; clear(card);
+  const tb = el("table", "ptable");
+  const head = el("tr");
+  head.appendChild(el("th", "rowlab", ""));
+  L.c.forEach((x, j) => {
+    const th = el("th", "pcol" + (L.ch === j ? " picked" : ""));
+    const b = el("button", "phead");
+    b.setAttribute("aria-label", `${"AB"[j]} 的完整资料`);
+    b.appendChild(el("span", "ab", "AB"[j]));
+    if (x.a === 1) b.appendChild(el("span", "pname", "身份未公开"));
+    else { b.appendChild(avatar(40, { pos: x.pos, en: x.en, pc: x.pc, load: true })); b.appendChild(el("span", "pname", x.nm)); }
+    b.onclick = () => showSlotPop(`${"AB"[j]}：${cardText(x)}`);
+    th.appendChild(b); head.appendChild(th);
+  });
+  tb.appendChild(head);
+  for (const [lab, vals] of pairRows(L)) {
+    const tr = el("tr");
+    tr.appendChild(el("th", "rowlab", lab));
+    vals.forEach((v, j) => { const td = v && typeof v === "object" ? barCell(v.bar) : el("td", null, v); if (L.ch === j) td.classList.add("picked"); tr.appendChild(td); });
+    tb.appendChild(tr);
+  }
+  card.appendChild(tb);
+  if (L.c[0].a === 1) card.appendChild(el("p", "note", "能力是每 36 分钟效率，只看清两项。"));
+  if (V.ph === "shown") card.appendChild(el("p", "note strong", `${nameOf(V, V.so, me)} ${L.to ? "超时，默认挑了 A" : "挑了 " + "AB"[L.ch]}，另一位归${nameOf(V, 1 - V.so, me)}`));
+}
 function renderLotCard(V) {
   const card = $("lot-card");
   const key = V.gid + ":" + V.ln + ":" + V.md;
@@ -2238,14 +2510,12 @@ function renderLotCard(V) {
   clear(card);
   card.style.animation = "none"; void card.offsetWidth; card.style.animation = "";
   const L = V.lot;
-  card.appendChild(el("div", "stamp", "LOT " + String(V.ln).padStart(2, "0")));
   const ident = el("div", "ident");
   const w = el("div");
   if (L.a === 1) {
     const holder = el("span"); holder.innerHTML = SILHOUETTE; // static markup only
     ident.appendChild(holder.firstChild);
     w.appendChild(el("div", "who mystery", "身份未公开"));
-    w.appendChild(el("div", "who-en", "IDENTITY SEALED"));
   } else {
     ident.appendChild(avatar(96, { pos: L.pos, en: L.en, pc: L.pc, load: true }, "big"));
     w.appendChild(el("div", "who", L.nm || "—"));
@@ -2291,6 +2561,10 @@ function nameOf(V, s, me) { return s === me ? "你" : V.nk[s] || (s === 0 ? "房
 // how a roster entry was acquired, from side s's point of view
 function acqText(V, s, e) {
   const [, pr, , how, by] = e;
+  if (e[12]) { // 二选一
+    if (how === "left") return `第 ${e[13]} 轮 · 对面先挑，剩下的归${s === mySide(V) ? "你" : "这边"}`;
+    return `第 ${e[13]} 轮 · ${pr ? "花 $" + pr + " " : "没花钱"}先挑了，把 ${e[12]} 留给对面`;
+  }
   if (how === "bid") return `拍得 · 付给庄家 $${pr}`;
   if (how === "sent") return `被送 · ${V.nk[by] || "对方"} 付给你 $${pr}`;
   if (how === "free") return "白捡 · $0";
@@ -2299,6 +2573,15 @@ function acqText(V, s, e) {
 // What happens if `me` bids `amt` of `kind` and that bid wins (or, for a match, how the tie resolves).
 function bidOutcome(V, me, kind, amt) {
   const o = 1 - me, bu = V.bu.slice();
+  if (V.fm === "P") {
+    const isM = viewCanMatch(V, me) && amt === V.pr, w = isM && V.oc !== me ? o : me;
+    bu[w] -= amt;
+    const warns = bu[me] < RULES.startPrice && V.ln < RULES.pairRounds ? ["成交后你一分钱不剩，后面几轮只能等对面挑剩的"] : [];
+    return {
+      text: w === me ? `你付 $${amt} 先挑，另一位归对面 · 你 $${bu[me]} / 对面 $${bu[o]}` : `同价按对面（轮值方）先挑，另一位归你`,
+      short: w === me ? `先挑 · 余 $${bu[me]}` : "同价归对面先挑", warns
+    };
+  }
   const isMatch = viewCanMatch(V, me) && amt === V.pr;
   let winner = me, wkind = kind;
   if (isMatch && V.oc !== me) { winner = o; wkind = V.kd; } // tie stands: on-the-clock side's bid wins
@@ -2323,6 +2606,14 @@ function bidOutcome(V, me, kind, amt) {
 // What passing (不跟) now leads to
 function passOutcome(V, me) {
   const o = 1 - me;
+  if (V.fm === "P") {
+    if (V.ld < 0) {
+      const first = V.oc === me ? "你" : "对面";
+      return (V.ps || [])[o] ? { short: `${first}免费先挑`, text: `双方都放弃，${first}免费先挑` } : { short: `没人出价则${first}先挑`, text: `你放弃这一轮出价；对面还能出价，时间到没人出价就由${first}免费先挑` };
+    }
+    const w = V.mt >= 0 ? V.oc : V.ld;
+    return w === me ? { short: `你付 $${V.pr} 先挑`, text: `马上成交：你付 $${V.pr} 先挑` } : { short: `对面付 $${V.pr} 先挑`, text: `马上成交：对面付 $${V.pr} 先挑，剩下的归你` };
+  }
   if (V.ld < 0) {
     const bothNow = (V.ps || [])[o];
     const to = V.oc === me ? "你" : "对面";
@@ -2366,8 +2657,10 @@ function renderGame(V) {
   const theme = V.th ? THEME_BY_ID[V.th] : null;
   $("lot-theme").textContent = theme ? `${theme.name} · ${MODE_ZH[V.md]}` : `主题：？？？ · ${MODE_ZH[V.md]}`;
   const intro = V.ph === "intro";
-  $("lot-no").textContent = intro ? "即将开拍" : `第 ${V.ln} 件 / 共 ${RULES.lots} 件`;
-  if (intro) renderIntroCard(V); else if (V.ph === "auto" && V.as >= 0) renderSeqCard(V, me); else renderLotCard(V);
+  document.body.classList.toggle("fmP", V.fm === "P");
+  $("take-lab").firstChild.textContent = V.fm === "P" ? "先挑" : "我要"; $("b-take").textContent = V.fm === "P" ? "先挑" : "我要";
+  $("lot-no").textContent = intro ? "即将开拍" : V.fm === "P" ? `第 ${Math.min(V.ln, RULES.pairRounds)} 轮 / 共 ${RULES.pairRounds} 轮` : `第 ${V.ln} 件 / 共 ${RULES.lots} 件`;
+  if (intro) renderIntroCard(V); else if (V.fm === "P" && V.lot && V.lot.two) renderPairCard(V, me); else if (V.ph === "auto" && V.as >= 0) renderSeqCard(V, me); else renderLotCard(V);
   $("price-row").classList.toggle("hidden", intro);
   $("log").classList.toggle("hidden", intro);
 
@@ -2378,11 +2671,16 @@ function renderGame(V) {
     row.classList.toggle("send", V.ph === "lot" && V.kd === "send");
     const lead = $("price-leader"), oc = $("price-oc");
     const pz = V.ph === "lot" ? [0, 1].filter(i => (V.ps || [])[i]).map(i => `${nameOf(V, i, me)} 已放弃`).join("，") : "";
-    oc.textContent = V.ph === "lot" ? `没人出价 → 归 ${nameOf(V, V.oc, me)}（$0）。本件轮值方：${nameOf(V, V.oc, me)}${pz ? "。" + pz : ""}` : "";
+    oc.textContent = V.ph === "lot" ? (V.fm === "P" ? `没人出价则 ${nameOf(V, V.oc, me)} 免费先挑${pz ? "。" + pz : ""}` : `没人出价 → 归 ${nameOf(V, V.oc, me)}（$0）。本件轮值方：${nameOf(V, V.oc, me)}${pz ? "。" + pz : ""}`) : "";
     $("price-decide").textContent = V.ph === "lot" || V.ph === "pick" ? restNotice(V, me) : "";
     $("price-match").textContent = V.ph === "lot" && V.mt >= 0
       ? `${nameOf(V, V.mt, me)} 用全部身家 $${V.pr} 跟平（${V.mk === "send" ? "送给对面" : "要他"}）。时间到仍同价，就按本件轮值方 ${nameOf(V, V.oc, me)} 的出价成交` : "";
-    if (V.ph === "auto") {
+    if (V.fm === "P" && (V.ph === "choose" || V.ph === "shown")) {
+      const paid = V.ld >= 0 ? V.pr : 0;
+      $("price-lab").textContent = "先挑"; $("price-val").textContent = "$" + paid;
+      lead.textContent = `${nameOf(V, V.so, me)}${paid ? "付了 $" + paid + "，" : "免费"}先挑`;
+      lead.className = "leader";
+    } else if (V.ph === "auto") {
       $("price-lab").textContent = "自动分配"; $("price-val").textContent = "$0";
       lead.textContent = `→ ${nameOf(V, V.so, me)}`; lead.className = "leader";
     } else if (V.ph === "pick") {
@@ -2395,6 +2693,7 @@ function renderGame(V) {
         ? `${nameOf(V, V.ld, me)} 出钱 → 球员归 ${nameOf(V, to, me)}，钱也给 ${nameOf(V, to, me)}`
         : `${nameOf(V, V.ld, me)} 要他 → 球员归 ${nameOf(V, to, me)}`;
       lead.className = "leader" + (V.kd === "send" ? " send" : "");
+      if (V.fm === "P") lead.textContent = `${nameOf(V, V.ld, me)} 领先，成交后先挑`;
     } else {
       $("price-lab").textContent = "起拍价"; $("price-val").textContent = "$" + RULES.startPrice;
       lead.textContent = "暂无出价"; lead.className = "leader none";
@@ -2403,7 +2702,8 @@ function renderGame(V) {
 
   const acting = me >= 0 && V.ph === "lot";
   $("actions").classList.toggle("hidden", !acting);
-  if (acting) $("bar-stat-text").textContent = V.ld >= 0 ? `当前 $${V.pr} · ${V.ld === me ? "你" : "对面"}${V.kd === "send" ? "要送走" : "要他"}${V.mt >= 0 ? " · 已跟平" : ""}` : `起拍 $${RULES.startPrice} · 暂无出价 · 没人出价归${V.oc === me ? "你" : "对面"}`;
+  if (acting) $("bar-stat-text").textContent = V.ld >= 0 ? `当前 $${V.pr} · ${V.ld === me ? "你" : "对面"}${V.fm === "P" ? "领先" : V.kd === "send" ? "要送走" : "要他"}${V.mt >= 0 ? " · 已跟平" : ""}`
+    : V.fm === "P" ? `起拍 $${RULES.startPrice} · 暂无出价 · 没人出价则${V.oc === me ? "你" : "对面"}先挑` : `起拍 $${RULES.startPrice} · 暂无出价 · 没人出价归${V.oc === me ? "你" : "对面"}`;
   syncBidBar();
   if (acting) {
     const pending = guestPending(V);
@@ -2455,16 +2755,29 @@ function renderGame(V) {
         : matched ? (me === V.mt ? "你已跟平：只能等结果（对面可以再加价打破平局）" : `对面跟平了。再加价就能打破平局，否则按轮值方 ${nameOf(V, V.oc, me)} 的出价成交`)
         : V.ld === me ? (V.kd === "send" ? "你领先：时间到就送给对面，钱付给对方" : "你领先：时间到他就归你")
         : canMatchNow ? `你的全部预算正好等于当前价 $${V.pr}，可以“跟平”（要或送都行）。到时仍同价，按本件轮值方 ${nameOf(V, V.oc, me)} 的出价成交`
-        : mx < min ? `你只有 $${mx}，出不起 $${min}，只能看着` : `最多能出 ${mx}。不出价就是不要，没人出价时归本件轮值方。按钮上写着成交后的结果`;
+        : mx < min ? `你只有 $${mx}，出不起 $${min}，只能看着` : V.fm === "P" ? `最多能出 ${mx}。不出价就是不要，没人出价时本轮轮值方免费先挑。按钮上写着成交后的结果` : `最多能出 ${mx}。不出价就是不要，没人出价时归本件轮值方。按钮上写着成交后的结果`;
     }
   } else if (!S.msg) {
     $("act-msg").className = "act-msg";
     $("act-msg").textContent = me < 0 ? "观战中" : intro ? "主题揭晓，马上开拍" : "";
   }
 
-  const box = V.ph === "pick" || V.ph === "auto";
-  $("solo-box").classList.toggle("hidden", !box);
+  const pairPick = V.fm === "P" && V.ph === "choose";
+  if (pairPick) {
+    const mine = V.so === me, pending = guestPending(V);
+    $("solo-box").classList.remove("hidden");
+    $("solo-text").textContent = mine ? "你先挑，另一位归对面。10 秒不选默认 A。" : "对面正在挑";
+    $("solo-btns").classList.toggle("hidden", !mine);
+    const nm = j => V.lot.c[j].a === 1 ? `${V.lot.c[j].hb} · ${V.lot.c[j].pos}` : V.lot.c[j].nm;
+    $("b-keep").textContent = V.lot.c[0].a === 1 ? "挑 A" : `挑 A · ${nm(0)}`; $("b-decline").textContent = V.lot.c[0].a === 1 ? "挑 B" : `挑 B · ${nm(1)}`;
+    $("b-keep").classList.add("pickbtn"); $("b-decline").classList.add("pickbtn");
+    $("b-keep").disabled = $("b-decline").disabled = !mine || V.pa || pending;
+  }
+  const box = !pairPick && (V.ph === "pick" || V.ph === "auto");
+  if (!pairPick) $("solo-box").classList.toggle("hidden", !box);
   if (box) {
+    $("b-keep").textContent = "要（免费）"; $("b-decline").textContent = "不要";
+    $("b-keep").classList.remove("pickbtn"); $("b-decline").classList.remove("pickbtn");
     const mine = V.ph === "pick" && V.so === me;
     const pending = guestPending(V);
     $("solo-text").textContent = V.ph === "auto"
@@ -2520,6 +2833,7 @@ function renderRulesPop() {
   pop.appendChild(el("p", null, "位置适配：主位置 100%，副位置 90%，错位按离得多远 80% / 65% / 50% / 35%，身高合适再加 10%，错位最多 85%。"));
   pop.appendChild(el("p", null, "同一个位置两边对位：适配高的一方拿满分，低的一方按“自己适配 ÷ 对方适配”打折，一样就都不打折。五个位置相加就是这一方的场均期望。数据为 ESPN 常规赛场均，ESPN 没有的球员用 Basketball-Reference 补充，揭晓时标明来源。“远古神兽”主题用简化计分：那个年代不统计抢断、盖帽和失误，只算得分、篮板、助攻和投篮、罚球，上限按该主题自己的水平设定。"));
   pop.appendChild(el("p", null, `主场：揭晓时用同一个随机种子抽签决定谁有主场（跟谁开房间无关），2-2-1-1-1 赛制，主场一方在第 1、2、5、7 场坐镇主场，主队每人当场期望 ×${RULES.homeEdge}（约 ${Math.round((RULES.homeEdge - 1) * 100)}%）。`));
+  pop.appendChild(el("p", null, "二选一：5 轮，每轮同时亮出两个人（一般是同一位置）。只拍“先挑”的权利：出价高的付给庄家，先挑一位，另一位免费归对面。起拍 $1，开局 16 秒、每次出价后 8 秒。没人出价时，本轮轮值方免费先挑；双方都没钱时也一样。先挑的一方有 10 秒，超时默认挑 A。"));
   pop.appendChild(el("p", null, "不跟：不是当前领先的一方可以按“不跟”放弃这一件。已经有人出价时马上按当前出价成交；还没人出价时，双方都放弃或时间到就按没人出价的规则归轮值方，放弃的一方这一件不能再出价。"));
   pop.appendChild(el("p", null, "明牌盲序会写出每个人按哪个赛季计分：赛事主题按那一季，其他主题按他生涯最好的一季。盲身份和藏主题不显示赛季。"));
   pop.appendChild(el("p", null, "主题默认开局随机抽，房主也可以在大厅自选。藏主题模式只能配随机主题：名字和照片公开，主题最后揭晓；赛事主题按那一季算，其他主题按球员最好的一季算。"));
@@ -2576,7 +2890,7 @@ function renderResult(V) {
     const paid = V.ro[s].filter(e => e[3] === "bid").reduce((a, e) => a + e[1], 0);
     const gotSent = V.ro[s].filter(e => e[3] === "sent").reduce((a, e) => a + e[1], 0);
     const sentOut = V.ro[1 - s].filter(e => e[3] === "sent").reduce((a, e) => a + e[1], 0);
-    h.appendChild(el("span", null, (s === me ? "你 · " : "") + `剩余 $${V.bu[s]} · 拍得花 $${paid} · 送人花 $${sentOut} · 被送收 $${gotSent}`));
+    h.appendChild(el("span", null, (s === me ? "你 · " : "") + (V.fm === "P" ? `剩余 $${V.bu[s]} · 先挑花 $${paid}` : `剩余 $${V.bu[s]} · 拍得花 $${paid} · 送人花 $${sentOut} · 被送收 $${gotSent}`)));
     node.appendChild(h);
     res.lineups[s].slots.forEach((x, k) => {
       const P = x.i >= 0 ? teams[s][x.i] : null;
@@ -2613,7 +2927,7 @@ function renderResult(V) {
       fp.appendChild(el("small", null, won ? "赢下这个位置" : Math.abs(x.pts - opp.pts) < 1e-9 ? "这个位置打平" : ""));
       if (P) {
         const [, pr, , how] = P.ro;
-        fp.appendChild(el("small", null, how === "bid" ? `$${pr} · ${pr ? (x.pts / pr).toFixed(1) : "—"} 分/$` : how === "sent" ? `${HOW_ZH[how]} · 收 $${pr}` : HOW_ZH[how]));
+        fp.appendChild(el("small", null, how === "bid" ? `$${pr} · ${pr ? (x.pts / pr).toFixed(1) : "—"} 分/$` : how === "sent" ? `${HOW_ZH[how]} · 收 $${pr}` : P.ro[12] && how === "free" ? "免费先挑" : HOW_ZH[how]));
       }
       row.appendChild(fp);
       if (won) row.classList.add("won");
@@ -2648,6 +2962,7 @@ function renderResult(V) {
   const counted = V.rs && V.rs.last === V.gid;
   renderScore($("res-score"), V, counted && S.shownGid !== V.gid ? sim.winner : null);
   const deals = $("deals"); clear(deals); deals.classList.add("hidden");
+  renderPairsBlock(V, teams, nameS);
   const steps = [];
   let at = 900;
   const run = [0, 0];
@@ -2742,6 +3057,19 @@ function showSlotPop(text) {
   p.textContent = text; p.classList.remove("hidden");
   clearTimeout(S.popT); S.popT = setTimeout(() => p.classList.add("hidden"), 5000);
 }
+// 二选一: each round's pair, who picked first and what was left
+function renderPairsBlock(V, teams, nameS) {
+  const box = $("pairs"); clear(box);
+  const all = [0, 1].flatMap(s => teams[s].map(P => ({ s, P, e: P.ro || [] }))).filter(x => x.e[13]);
+  box.classList.toggle("hidden", !all.length);
+  if (!all.length) return;
+  box.appendChild(el("b", null, "每轮二选一"));
+  for (let r = 1; r <= RULES.pairRounds; r++) {
+    const first = all.find(x => x.e[13] === r && x.e[3] !== "left"), left = all.find(x => x.e[13] === r && x.e[3] === "left");
+    if (!first || !left) continue;
+    box.appendChild(el("div", null, `第 ${r} 轮：${nameS(first.s)} ${first.e[1] ? "花 $" + first.e[1] + " " : "没花钱"}先挑了${first.P.zh}，${left.P.zh}留给${nameS(left.s)}`));
+  }
+}
 function renderPhotoCredits(teams) {
   let box = $("photo-credits");
   if (!box) { box = el("div", "photo-credits"); box.id = "photo-credits"; $("btn-again").parentNode.after(box); }
@@ -2790,14 +3118,15 @@ function clockFrame() {
   const V = S.lastView;
   if (!isPlaying(V)) return;
   const rem = S.role === "host" && S.st ? (S.guestPresent ? Math.max(0, S.deadline - performance.now()) : S.st.ms) : remainingMs();
-  const full = { intro: RULES.introMs, pick: RULES.pickMs, auto: V.as >= 0 ? Math.min(RULES.seqMs, Math.floor(RULES.seqMaxMs / (V.an || 1))) : RULES.autoMs }[V.ph] || (V.ld >= 0 ? RULES.bidMs : RULES.openMs);
+  const full = { intro: RULES.introMs, pick: RULES.pickMs, choose: RULES.chooseMs, shown: RULES.shownMs, auto: V.as >= 0 ? Math.min(RULES.seqMs, Math.floor(RULES.seqMaxMs / (V.an || 1))) : RULES.autoMs }[V.ph] || (V.ld >= 0 ? RULES.bidMs : V.fm === "P" ? RULES.pairOpenMs : RULES.openMs);
   const secs = Math.ceil(rem / 1000);
   const num = $("clock-num");
   if (num.textContent !== String(secs)) num.textContent = String(secs);
   const bn = $("bar-clock-num"); if (bn.textContent !== String(secs)) bn.textContent = String(secs);
   $("clock").classList.toggle("paused", V.pa);
   num.classList.toggle("calm", secs > 5 || V.ph === "intro" || V.ph === "auto");
-  num.classList.toggle("flash", secs <= 3 && !V.pa && (V.ph === "lot" || V.ph === "pick"));
+  const hot = secs <= 3 && !V.pa && (V.ph === "lot" || V.ph === "pick" || V.ph === "choose");
+  num.classList.toggle("flash", hot); bn.classList.toggle("flash", hot);
   $("clock-bar").style.transform = `scaleX(${Math.max(0, Math.min(1, rem / full))})`;
 }
 
@@ -2829,8 +3158,9 @@ function wire() {
   $("b-pass").onclick = () => doAct("pass");
   $("b-send").onclick = () => custom("send");
   $("custom-amt").addEventListener("keydown", e => { if (e.key === "Enter") custom("take"); });
-  $("b-keep").onclick = () => doAct("keep");
-  $("b-decline").onclick = () => doAct("decline");
+  $("b-keep").onclick = () => { const V = currentView(); doAct(V && V.fm === "P" ? "pick" : "keep", V && V.fm === "P" ? 0 : undefined); };
+  $("b-decline").onclick = () => { const V = currentView(); doAct(V && V.fm === "P" ? "pick" : "decline", V && V.fm === "P" ? 1 : undefined); };
+  for (const m of ["C", "P"]) $("fm-" + m).onclick = () => { S.lobby.fm = m; publish(); render(); };
   window.addEventListener("pagehide", () => { if (S.transport) { try { S.transport.close(); } catch (e) { /* ignore */ } } });
 
   const label = $("backend-label");
@@ -2840,6 +3170,7 @@ function wire() {
     label.textContent = "正在连接 Claude 房间服务…";
     getClaudeBase().then(r => { if (r) label.textContent = "Claude 房间服务已就绪。"; else markUnavailable(); });
   }
+  renderRulesPop();
   render();
   requestAnimationFrame(clockFrame);
 }
