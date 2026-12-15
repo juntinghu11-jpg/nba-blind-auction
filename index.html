@@ -356,9 +356,11 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-
   .arena .stage{grid-column:1 / -1;order:3}
   .seat{position:static;padding:10px}
   .budget{font-size:36px}
-  .slots{grid-template-columns:repeat(5,1fr);gap:4px}
+  .slots{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+  .slot .chipinfo{padding-left:0;justify-content:center;gap:2px}
+  .slot .abars.mini{flex-wrap:wrap;justify-content:center;gap:1px 4px}
   .slot{grid-template-columns:1fr;text-align:center;padding:4px;min-height:52px;gap:0;font-size:11px}
-  .slot .no{display:none}
+  .slot .no{font-size:13px;color:var(--ink);line-height:1.1} /* position label: always visible */
   .slot .lbl{white-space:normal;line-height:1.2;max-height:2.4em}
   .slot .pp{font-size:14px}
   .teams{grid-template-columns:1fr}
@@ -373,10 +375,9 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-
   #hdr-conn{padding:5px}
   .seat-head{flex-wrap:wrap}
   .seat .budget{font-size:32px;margin:4px 0 0}
-  .slots{grid-template-columns:repeat(5,1fr);gap:3px;margin-top:8px}
-  .slot{min-height:28px;padding:2px;display:grid;place-items:center}
+  .slots{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin-top:8px}
+  .slot{min-height:28px;padding:2px;display:grid;place-items:center;overflow:hidden}
   .slot .lbl{display:none}
-  .slot.empty::after{content:"·";color:var(--muted)}
   .slot .pp{font-size:13px}
   .lot-card .who{font-size:22px;white-space:nowrap}
   .lot-card .who-en{font-size:13px}
@@ -388,7 +389,9 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-
   .bfocus{grid-template-columns:1fr;gap:10px}
   .abar .segs i{width:18px;height:12px}
   .chipinfo{grid-column:1 / -1;justify-content:center}
-  .chipinfo .ctype{display:none}
+  .chipinfo .ctype{display:block;width:100%;text-align:center;font-size:10px}
+  .abars.mini .segs i{width:4px;height:6px}
+  .abars.mini .abar{font-size:9px}
   .lot-card{padding:16px 16px 16px 28px}
   .lot-card .ident{padding-right:70px}
   .lot-card .ident svg{width:46px;height:52px}
