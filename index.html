@@ -124,6 +124,17 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-
 .pool-note{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .tm-switch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
 .mode.slim{padding:10px 12px}
+.room-score{text-align:center;font-size:14px;margin:8px 0;color:var(--ink)}
+.room-score b{font-family:var(--f-num);font-weight:900;font-size:20px;margin:0 6px}
+.deals{margin:10px auto 6px;max-width:760px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--panel)}
+.deals b{display:block;font-size:12px;letter-spacing:.12em;color:var(--muted);margin-bottom:4px}
+.deals div{font-size:14px;line-height:1.55;padding:2px 0}
+.seq{display:grid;gap:6px}
+.seq h3{margin:0 0 4px;font-size:16px}
+.seq .srow{display:flex;align-items:center;gap:8px;font-size:14px;padding:4px 0;border-top:1px solid var(--line);min-width:0;animation:rise .35s both}
+.seq .srow span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seq .srow .no{font-family:var(--f-num);font-weight:900;min-width:44px}
+.seq .srow.pending{opacity:.6}
 .ssline{margin-top:10px;font-size:13px;border-left:3px solid var(--brass);padding-left:8px}
 .slot .sname{display:none}
 .slot.tap{cursor:pointer}
@@ -512,8 +523,8 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-
   .result-head h2{font-size:28px}
   .rules-pop .pop{position:fixed;left:10px;right:10px;top:70px;width:auto;max-height:75vh;overflow:auto}
   .team{padding:10px}
-  .prow{grid-template-columns:auto minmax(0,1fr) auto;gap:8px}
-  .prow .avatar{display:none}
+  .prow{grid-template-columns:auto auto minmax(0,1fr) auto;gap:6px}
+  .prow .avatar{width:30px !important;height:30px !important}
   .prow .slotb{min-width:34px}
   .prow .fp b{font-size:20px}
   .strength .tot{font-size:34px}
@@ -583,6 +594,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-
         <span class="vs-mark">VS</span>
         <div class="chair" id="chair-guest"><small>对手</small><b></b></div>
       </div>
+      <div class="room-score hidden" id="room-score"></div>
     </div>
     <div class="section-label">THEME · 主题</div>
     <div class="pool-note"><b id="pool-count">0</b><span id="pool-text">个主题，默认开局时随机抽一个，房主也可以自己选。</span></div>
@@ -662,14 +674,16 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-
     <div class="result-head"><h2>揭晓 · 梦幻积分</h2>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill" id="result-theme"></span>
         <details class="rules-pop"><summary>计分规则</summary><div class="pop" id="rules-pop"></div></details></div></div>
+    <div class="room-score hidden" id="res-score"></div>
     <div class="tally" id="tally"></div>
+    <div class="deals hidden" id="deals"></div>
     <div class="teams"><div class="team" id="team-l"></div><div class="vs">VS</div><div class="team" id="team-r"></div></div>
     <div class="odds" id="odds"></div>
     <div class="series2" id="series"></div>
     <div class="verdict" id="verdict"></div>
     <div class="again-row"><button class="btn ghost hidden" id="btn-skip">跳过动画</button></div>
     <div class="seedline">数据为 ESPN 常规赛场均（ESPN 没有的用 Basketball-Reference 补充）；事件主题取当届赛季，其余主题取该球员出场 ≥40 场的最佳梦幻积分赛季。胜负由七场四胜决定：每场每人按自己那个赛季真实的起伏随机发挥。</div>
-    <div class="again-row"><button class="btn primary" id="btn-again">再来一局</button><p id="again-msg"></p></div>
+    <div class="again-row"><button class="btn primary" id="btn-again">再来一局</button><button class="btn ghost" id="btn-lobby">回大厅换设置</button><p id="again-msg"></p></div>
   </section>
 </main>
 
@@ -708,7 +722,7 @@ const RULES = Object.freeze({
   homeEdge: 1.03, // best-of-7 home court: the home side's player means x this in each home game (2-2-1-1-1)
   homeGames: [0, 1, 4, 6], // games (0-based) hosted by the side that drew home court
   defaultCv: 0.35, // game-to-game spread used only if a player has no cv in the data
-  introMs: 6000, openMs: 12000, bidMs: 8000, pickMs: 12000, autoMs: 2000, logMax: 5,
+  introMs: 6000, openMs: 12000, bidMs: 8000, pickMs: 12000, autoMs: 2000, seqMs: 600, seqMaxMs: 3000, logMax: 5,
   // ESPN default points-league weights, applied to per-game season averages
   fantasy: Object.freeze({ PTS: 1, TPM: 1, FGM: 2, FGA: -1, FTM: 1, FTA: -1, REB: 1, AST: 2, STL: 4, BLK: 4, TOV: -2 }),
   lineup: Object.freeze(["PG", "SG", "SF", "PF", "C"]),
@@ -937,6 +951,51 @@ function simulateSeries(res, teams, seed, hc) {
   return { games, wins, winner: wins[0] === 4 ? 0 : 1, mvp };
 }
 
+// ---- key deals after the series ----
+// teams[s][i]: player (.zh) with .ro = roster entry [lot#, price, label, how, payer]; res = scoreGame(...); sim = simulateSeries(...)
+// Returns plain descriptions only: each side's highest series average and how he was acquired, plus the send whose
+// player ended furthest from the opposing player in the same slot (backfired = he outscored him, worked = he was outscored).
+function keyDeals(teams, res, sim, nameS) {
+  const n = sim.games.length || 1;
+  const rows = [0, 1].map(s => res.lineups[s].slots.map((x, k) => x.i < 0 ? null : {
+    s, k, slot: x.slot, P: teams[s][x.i], avg: sim.games.reduce((a, g) => a + g.scores[s][k], 0) / n
+  }));
+  const f1 = x => x.toFixed(1);
+  const acq = r => {
+    const e = r.P.ro || [], pr = e[1], how = e[3], who = nameS(r.s);
+    if (how === "bid") return `${who} 花 $${pr} 拿下${r.P.zh}，系列赛场均 ${f1(r.avg)} 分`;
+    if (how === "sent") return `${nameS(1 - r.s)} 花 $${pr} 把${r.P.zh}送给${who}，他在系列赛场均 ${f1(r.avg)} 分`;
+    if (how === "free") return `${who} 没花钱拿到${r.P.zh}，系列赛场均 ${f1(r.avg)} 分`;
+    return `${who} 自动分到${r.P.zh}（$0），系列赛场均 ${f1(r.avg)} 分`;
+  };
+  const top = [0, 1].map(s => rows[s].filter(Boolean).sort((a, b) => b.avg - a.avg || a.k - b.k)[0] || null);
+  const picks = top.map(r => r ? "收获最大：" + acq(r) : "");
+  const sends = [];
+  for (const s of [0, 1]) for (const r of rows[s]) {
+    if (!r || (r.P.ro || [])[3] !== "sent") continue;
+    const o = rows[1 - s][r.k];
+    if (!o) continue;
+    sends.push({ r, o, d: r.avg - o.avg });
+  }
+  const fresh = sends.filter(x => !top.includes(x.r));
+  const pool = fresh.length ? fresh : sends;
+  pool.sort((a, b) => Math.abs(b.d) - Math.abs(a.d) || a.r.k - b.r.k);
+  let send = "";
+  if (pool.length) {
+    const { r, o, d } = pool[0], payer = nameS(1 - r.s), pr = (r.P.ro || [])[1];
+    send = d > 0
+      ? `送人反噬：${payer} 花 $${pr} 把${r.P.zh}送给${nameS(r.s)}，他在 ${r.slot} 场均比对位的${o.P.zh}多 ${f1(d)} 分`
+      : `送人奏效：${payer} 花 $${pr} 把${r.P.zh}送给${nameS(r.s)}，他在 ${r.slot} 场均比对位的${o.P.zh}少 ${f1(-d)} 分`;
+  }
+  return { picks, send };
+}
+// series winner of a finished game (host: room score), computed exactly like the reveal does
+function seriesWinner(st, pool, opt) {
+  const teams = st.ro.map(l => l.map(e => pool[e.pi]));
+  const res = scoreGame(teams, st.bu, opt);
+  return simulateSeries(res, teams, st.sd, homeSide(st.sd)).winner;
+}
+
 // ---- deck draw (host only) ----
 // Regular themes: 10 lots = exactly 2 players per primary position.
 function drawLots(pool, rng) {
@@ -1056,21 +1115,28 @@ function newGame(o, pool) {
   const s = {
     gid: o.gid, th: o.th, md: ["B", "H"].includes(o.md) ? o.md : "A", ev: !!o.ev,
     rm: deck.lots.map(pi => rumorOf(pool[pi], rrng)), nk: [o.nk[0] || "", o.nk[1] || ""], first: o.first === 1 ? 1 : 0,
-    order: deck.lots, sc: deck.lots.map(pi => scoutPair(pool[pi], srng)), tries: deck.tries, li: -1, ph: "intro", oc: -1, pr: 0, ld: -1, kd: "", mt: -1, mk: "", so: -1, ps: [false, false], ms: RULES.introMs,
+    order: deck.lots, sc: deck.lots.map(pi => scoutPair(pool[pi], srng)), tries: deck.tries, li: -1, ph: "intro", oc: -1, pr: 0, ld: -1, kd: "", mt: -1, mk: "", so: -1, ps: [false, false], as: -1, an: 0, ms: RULES.introMs,
     bu: [RULES.budget, RULES.budget], ro: [[], []], lg: [], sq: 1, ak: 0
   };
   pushLog(s, "主题揭晓，准备开拍");
   return s;
+}
+// Once a lot is automatic every later lot is too (a full side stays full, broke sides stay broke). When more than one is
+// left they play as one quick sequence: as = index of its first lot, an = its length; about 0.6 s each, at most 3 s in all.
+function autoSeq(s) {
+  const left = s.order.length - s.li;
+  if (!(s.as >= 0)) { s.as = left > 1 ? s.li : -1; s.an = left; }
+  s.ms = s.as >= 0 ? Math.min(RULES.seqMs, Math.floor(RULES.seqMaxMs / s.an)) : RULES.autoMs;
 }
 function openLot(s, pool) { // mutates s (callers pass a clone)
   s.li++; s.sq++; s.pr = 0; s.ld = -1; s.kd = ""; s.mt = -1; s.mk = ""; s.so = -1; s.ps = [false, false];
   if (s.li >= s.order.length) { s.ph = "reveal"; s.ms = 0; s.oc = -1; pushLog(s, "10 件拍完，揭晓阵容"); return s; }
   s.oc = (s.first + s.li) % 2;
   const f0 = isFull(s, 0), f1 = isFull(s, 1);
-  if (f0 || f1) { s.ph = "auto"; s.so = f0 ? 1 : 0; s.ms = RULES.autoMs; return s; } // so = receiver
+  if (f0 || f1) { s.ph = "auto"; s.so = f0 ? 1 : 0; autoSeq(s); return s; } // so = receiver
   const c0 = s.bu[0] >= RULES.startPrice, c1 = s.bu[1] >= RULES.startPrice; // broke = cannot bid at all
   if (c0 && c1) { s.ph = "lot"; s.ms = RULES.openMs; return s; }
-  if (!c0 && !c1) { s.ph = "auto"; s.so = s.oc; s.ms = RULES.autoMs; pushLog(s, `双方都没钱了，第 ${s.li + 1} 件归 ${sideName(s, s.oc)}`); return s; }
+  if (!c0 && !c1) { s.ph = "auto"; s.so = s.oc; autoSeq(s); pushLog(s, `双方都没钱了，第 ${s.li + 1} 件归 ${sideName(s, s.oc)}`); return s; }
   s.ph = "pick"; s.so = c0 ? 0 : 1; s.ms = RULES.pickMs; // so = chooser
   pushLog(s, `${sideName(s, 1 - s.so)} 钱不够，${sideName(s, s.so)} 决定要不要第 ${s.li + 1} 件`);
   return s;
@@ -1215,7 +1281,7 @@ function rosterView(list, pool, md, sc) {
 function publicView(st, pool, extra) {
   return Object.assign({
     ph: st.ph, gid: st.gid, th: st.md === "H" && st.ph !== "reveal" ? null : st.th, md: st.md, ln: st.li + 1, lot: lotView(st, pool),
-    oc: st.oc, pr: st.pr, ld: st.ld, kd: st.kd, mt: st.mt, mk: st.mk, so: st.so, ps: (st.ps || [false, false]).slice(), ms: Math.round(st.ms), bu: st.bu.slice(),
+    oc: st.oc, pr: st.pr, ld: st.ld, kd: st.kd, mt: st.mt, mk: st.mk, so: st.so, ps: (st.ps || [false, false]).slice(), as: st.as >= 0 ? st.as : -1, an: st.an || 0, ms: Math.round(st.ms), bu: st.bu.slice(),
     ro: st.ro.map(l => rosterView(l, pool, st.md, st.sc)),
     lg: st.lg.slice(), sq: st.sq, ak: st.ak, nk: st.nk.slice(),
     rv: st.ph === "reveal" ? { ids: st.ro.map(l => l.map(e => e.pi)), sd: st.sd || "", hc: st.sd ? homeSide(st.sd) : 0 } : null
@@ -1263,6 +1329,11 @@ function sanitizeG(g) {
     np: isInt(g.np, 0, 999) ? g.np : 0
   };
   out.rj = g.rj && typeof g.rj === "object" && isInt(g.rj.seq, 1, 1e12) ? { seq: g.rj.seq, why: str(g.rj.why, 24) } : null;
+  out.rs = g.rs && typeof g.rs === "object" && Array.isArray(g.rs.w) && isInt(g.rs.w[0], 0, 999) && isInt(g.rs.w[1], 0, 999)
+    ? { w: [g.rs.w[0], g.rs.w[1]], last: typeof g.rs.last === "string" && /^[a-z0-9]{0,16}$/.test(g.rs.last) ? g.rs.last : "" } : null;
+  out.rd = ph === "reveal" && Array.isArray(g.rd) ? [g.rd[0] === 1 ? 1 : 0, g.rd[1] === 1 ? 1 : 0] : null;
+  out.as = isInt(g.as, -1, 99) ? g.as : -1;
+  out.an = isInt(g.an, 0, 99) ? g.an : 0;
   if (ph === "lobby") {
     out.tm = g.tm === "P" ? "P" : "R";
     out.ct = out.tm === "P" && typeof g.ct === "string" && THEME_BY_ID[g.ct] ? g.ct : "";
@@ -1519,8 +1590,9 @@ const S = {
   // host
   st: null, lobby: { md: "R", tm: "R", th: "", q: "" }, played: [], gp: null, gNick: "", guests: [], hbSeen: {}, guestPresent: false,
   lastPubAt: 0, lastPubSq: -1, lastRenderSq: -1, lastHbAt: 0, rej: null,
+  score: { g: "", w: [0, 0], last: "" }, ready: { h: "", g: "" }, // room score for the current pair; rematch flags (per gid)
   // guest
-  hostG: null, hostAt: 0, hostHb: null, hostSeen: false, hostGone: false, actSeq: 0, myAct: null, lastRj: 0, seen: null, uiLot: "",
+  hostG: null, hostAt: 0, hostHb: null, hostSeen: false, hostGone: false, actSeq: 0, myAct: null, lastRj: 0, seen: null, uiLot: "", myReady: "", keptResult: null, keptAck: false, shownGid: "", seqHold: null,
   // ui
   deadline: 0, frozen: null, lastView: null, msg: "", msgErr: false, msgAt: 0, revealKey: "", revealTimers: []
 };
@@ -1528,8 +1600,10 @@ const S = {
 function poolOf(th) { return (THEME_BY_ID[th] || THEMES[0]).players; }
 function currentView() {
   if (S.role === "host") {
-    if (S.st) return publicView(S.st, poolOf(S.st.th), { gp: S.gp || "", pa: S.st.ph !== "reveal" && !S.guestPresent, np: S.played.length, rj: S.rej });
-    return { ph: "lobby", th: null, md: S.lobby.md, tm: S.lobby.tm, ct: S.lobby.tm === "P" ? S.lobby.th : "", nk: [S.nick, S.gNick], gp: S.gp || "", gid: "", sq: 0, ak: 0, pa: false, np: S.played.length };
+    const rs = S.gp && S.score.g === S.gp ? { w: S.score.w.slice(), last: S.score.last } : null;
+    if (S.st) return publicView(S.st, poolOf(S.st.th), { gp: S.gp || "", pa: S.st.ph !== "reveal" && !S.guestPresent, np: S.played.length, rj: S.rej, rs,
+      rd: S.st.ph === "reveal" ? [S.ready.h === S.st.gid ? 1 : 0, S.ready.g === S.st.gid ? 1 : 0] : null });
+    return { ph: "lobby", th: null, md: S.lobby.md, tm: S.lobby.tm, ct: S.lobby.tm === "P" ? S.lobby.th : "", nk: [S.nick, S.gNick], gp: S.gp || "", gid: "", sq: 0, ak: 0, pa: false, np: S.played.length, rs };
   }
   return S.hostG;
 }
@@ -1543,7 +1617,7 @@ function myPresence() {
     const size = o => new TextEncoder().encode(JSON.stringify(o)).length;
     if (g.ph !== "lobby" && size({ ...base, g }) > 3600) g = { ...g, lg: g.lg.slice(-2) }; // stay well under 4 KiB
     base.g = g;
-  } else base.act = S.myAct;
+  } else { base.act = S.myAct; base.rd = S.myReady || ""; }
   return base;
 }
 function publish() {
@@ -1557,8 +1631,8 @@ function saveSeat() {
   if (!S.role || !S.code) return;
   if (S.resumed && Date.now() - S.resumedAt < 4000) return; // wait until no other live page claims this seat
   const rec = { v: 1, role: S.role, code: S.code, uid: S.uid, nick: S.nick, at: Date.now(), backend: BACKEND };
-  if (S.role === "host") Object.assign(rec, { st: S.st, lobby: { md: S.lobby.md, tm: S.lobby.tm, th: S.lobby.th }, played: S.played, gp: S.gp, gNick: S.gNick });
-  else rec.actSeq = S.actSeq;
+  if (S.role === "host") Object.assign(rec, { st: S.st, lobby: { md: S.lobby.md, tm: S.lobby.tm, th: S.lobby.th }, played: S.played, gp: S.gp, gNick: S.gNick, score: S.score, ready: S.ready });
+  else { rec.actSeq = S.actSeq; rec.rd = S.myReady; }
   const body = JSON.stringify({ ...rec, at: 0 });
   if (body === S.savedBody && Date.now() - (S.savedAt || 0) < 60000) return; // unchanged: refresh the timestamp once a minute
   S.savedBody = body; S.savedAt = Date.now();
@@ -1614,6 +1688,7 @@ function hostOnPeers(list, now) {
   const gpeer = S.guests.find(g => g.p.uid === S.gp);
   if (gpeer) S.gNick = cleanNick(gpeer.p.nick) || "对手";
   if (S.st && gpeer && S.st.ph !== "reveal") processGuestAct(gpeer.p.act);
+  if (S.st && gpeer && S.st.ph === "reveal" && gpeer.p.rd === S.st.gid && S.ready.g !== S.st.gid) { S.ready.g = S.st.gid; checkRematch(); }
   publish();
 }
 function guestIsPresent(uid, now) {
@@ -1625,6 +1700,7 @@ function refreshGuestPresence(now) {
     const cand = S.guests.find(g => guestIsPresent(g.p.uid, now));
     const next = cand ? cand.p.uid : null;
     if (next !== S.gp) { S.gp = next; S.gNick = cand ? cleanNick(cand.p.nick) || "对手" : ""; }
+    if (S.gp && S.score.g !== S.gp) S.score = { g: S.gp, w: [0, 0], last: "" };
   }
   const was = S.guestPresent;
   S.guestPresent = guestIsPresent(S.gp, now);
@@ -1722,14 +1798,18 @@ async function enterRoom(role, code, rec) {
   S.st = null; S.played = []; S.gp = null; S.gNick = ""; S.guests = []; S.hbSeen = {}; S.guestPresent = false;
   S.hostG = null; S.hostSeen = false; S.hostGone = false; S.hostAt = Date.now(); S.myAct = null; S.rej = null; S.lastRj = 0;
   S.resumed = !!rec; S.resumedAt = Date.now(); S.savedBody = "";
+  S.score = { g: "", w: [0, 0], last: "" }; S.ready = { h: "", g: "" }; S.myReady = ""; S.keptResult = null; S.keptAck = false; S.shownGid = ""; S.seqHold = null;
   S.lobby = { md: "R", tm: "R", th: "", q: "" }; S.actSeq = 0;
   if (rec && role === "host") { // restore the lobby or the running game, paused until the guest is back
     S.lobby = { md: rec.lobby?.md || "R", tm: rec.lobby?.tm || "R", th: rec.lobby?.th || "", q: "" };
     S.played = Array.isArray(rec.played) ? rec.played.filter(id => THEME_BY_ID[id]) : [];
     S.gp = rec.gp || null; S.gNick = rec.gNick || "";
+    const sc = rec.score;
+    if (sc && typeof sc.g === "string" && Array.isArray(sc.w)) S.score = { g: sc.g, w: [+sc.w[0] || 0, +sc.w[1] || 0], last: String(sc.last || "") };
+    if (rec.ready && typeof rec.ready === "object") S.ready = { h: String(rec.ready.h || ""), g: String(rec.ready.g || "") };
     if (rec.st && typeof rec.st === "object" && THEME_BY_ID[rec.st.th]) { S.st = rec.st; setDeadline(S.st.ms, true); }
   }
-  if (rec && role === "guest") S.actSeq = Number.isInteger(rec.actSeq) ? rec.actSeq : 0;
+  if (rec && role === "guest") { S.actSeq = Number.isInteger(rec.actSeq) ? rec.actSeq : 0; S.myReady = typeof rec.rd === "string" ? rec.rd : ""; }
   S.offs = [t.onPeers(onPeers), t.onStatus(s => {
     if (s.startsWith("error:")) S.connErr = s.slice(6); else { S.conn = s; if (s === "online") S.connErr = ""; }
     renderHeader(); renderBanner(currentView());
@@ -1761,8 +1841,34 @@ function rerollTheme() {
   if (S.role !== "host" || !S.st || S.st.ph !== "intro" || S.lobby.tm !== "R") return;
   hostStart(S.st.md, S.st.th); // a different theme; nothing was counted as played yet
 }
+// room score: one series is counted once, when it reaches the reveal (the gid is remembered, also across a reload)
+function countSeries() {
+  if (!S.gp) return;
+  if (S.score.g !== S.gp) S.score = { g: S.gp, w: [0, 0], last: "" };
+  const T = THEME_BY_ID[S.st.th];
+  const w = seriesWinner(S.st, poolOf(S.st.th), themeOpt(T));
+  S.score.w[w]++; S.score.last = S.st.gid;
+  S.st = { ...S.st, sq: S.st.sq + 1 }; // republish
+}
+// rematch: both sides press 再来一局 on the result page; same settings, a random theme is drawn again
+function hostReady() {
+  if (S.role !== "host" || !S.st || S.st.ph !== "reveal") return;
+  S.ready.h = S.st.gid; S.st = { ...S.st, sq: S.st.sq + 1 };
+  checkRematch(); publish(); render();
+}
+function checkRematch() {
+  if (!S.st || S.st.ph !== "reveal") return;
+  const gid = S.st.gid;
+  if (S.ready.h === gid && S.ready.g === gid && S.guestPresent) { S.ready = { h: "", g: "" }; hostStart(); }
+}
+function guestReady() {
+  const V = S.hostG;
+  if (S.role !== "guest" || !V || V.ph !== "reveal") return;
+  S.myReady = V.gid; publish(); renderAgain();
+}
 function backToLobby() {
   if (S.role !== "host") return;
+  S.ready = { h: "", g: "" };
   S.st = null; cancelReveal(); S.revealKey = "";
   publish(); render();
 }
@@ -1785,6 +1891,7 @@ setInterval(() => {
       if (S.played.length >= THEMES.length) S.played = [];
       S.played.push(S.st.th);
     }
+    if (S.st && S.st.ph === "reveal" && S.st.sd && S.score.last !== S.st.gid) countSeries();
     if (S.st && S.st.sq !== S.lastPubSq) publish();
     if (S.st && S.st.sq !== S.lastRenderSq) render();
   }
@@ -1857,10 +1964,24 @@ function render() {
   const V = currentView();
   S.lastRenderSq = S.st ? S.st.sq : -1;
   renderResume();
+  const prev = S.lastView;
   S.lastView = V;
-  if ((!V || V.ph !== "reveal") && S.revealKey) { cancelReveal(); S.revealKey = ""; }
+  // the last automatic lots land and the reveal follows at once: keep the sequence on screen a moment so every player is seen
+  if (V && V.ph === "reveal" && prev && prev.ph === "auto" && prev.as >= 0 && prev.gid === V.gid && !S.seqHold) {
+    S.seqHold = { until: performance.now() + 1600, gid: V.gid, v: { ...V, ph: "auto", th: prev.th, lot: null, as: prev.as, an: prev.an, so: prev.so, ln: RULES.lots, done: true } };
+    setTimeout(render, 1650);
+  }
+  if (S.seqHold && (!V || V.gid !== S.seqHold.gid || performance.now() >= S.seqHold.until)) S.seqHold = null;
+  // the guest keeps the result on screen when the host goes back to the lobby, until they choose to leave it
+  if (S.role === "guest" && V && V.ph === "reveal") { S.keptResult = V; S.keptAck = false; }
+  if (V && isPlaying(V)) { S.keptResult = null; S.myReady = ""; }
+  const keep = S.role === "guest" && (!V || V.ph === "lobby") && S.keptResult && !S.keptAck;
+  const shown = keep ? S.keptResult : V;
+  if ((!shown || shown.ph !== "reveal" || S.seqHold) && S.revealKey) { cancelReveal(); S.revealKey = ""; }
   renderHeader();
   if (!S.role) show("home");
+  else if (S.seqHold) { show("game"); renderGame(S.seqHold.v); }
+  else if (keep) { show("result"); renderResult(S.keptResult); }
   else if (!V || V.ph === "lobby") { show("lobby"); renderLobby(V); }
   else if (V.ph === "reveal") { show("result"); renderResult(V); }
   else { show("game"); renderGame(V); }
@@ -1905,6 +2026,7 @@ function renderLobby(V) {
   $("chair-guest").classList.toggle("empty", !guestNick);
   $("chair-host").classList.toggle("empty", !hostNick && !isHost);
   $("pool-count").textContent = String(THEMES.length);
+  renderScore($("room-score"), V, null);
   const np = V ? V.np % THEMES.length : 0;
   const tm = isHost ? S.lobby.tm : V ? V.tm : "R", ct = isHost ? (S.lobby.tm === "P" ? S.lobby.th : "") : V ? V.ct : "";
   $("pool-text").textContent = tm === "P"
@@ -1960,6 +2082,18 @@ function renderThemePicker() {
     }
   }
   if (!n) list.appendChild(el("div", "empty", "没有匹配的主题"));
+}
+// "本房间 甲 2 : 1 乙"; adjust = a side whose win must not be shown yet (result page before the series ending)
+function renderScore(node, V, adjust) {
+  const rs = V && V.rs;
+  if (!rs) { node.classList.add("hidden"); return; }
+  const w = rs.w.slice();
+  if (adjust != null && w[adjust] > 0) w[adjust]--;
+  if (w[0] + w[1] === 0) { node.classList.add("hidden"); return; }
+  const me = mySide(V), nm = s => s === me ? "你" : V.nk[s] || (s === 0 ? "房主" : "对手");
+  const [l, r] = seatOrder(V);
+  clear(node); node.classList.remove("hidden");
+  node.appendChild(document.createTextNode(`本房间 ${nm(l)}`)); node.appendChild(el("b", null, `${w[l]} : ${w[r]}`)); node.appendChild(document.createTextNode(nm(r)));
 }
 function seatOrder(V) { const side = mySide(V); return side === 1 ? [1, 0] : [0, 1]; }
 function renderSeat(node, V, s, me) {
@@ -2072,6 +2206,29 @@ function tagBlock(tg, max) {
     box.appendChild(row);
   }
   return box;
+}
+// automatic lots in one sequence: every player that already landed plus the one landing now (labels follow the mode)
+function renderSeqCard(V, me) {
+  const card = $("lot-card");
+  const landed = [0, 1].flatMap(s => V.ro[s].filter(e => e[0] >= V.as + 1).map(e => ({ s, e }))).sort((a, b) => a.e[0] - b.e[0]);
+  const key = "seq:" + V.gid + ":" + V.ln + ":" + landed.length + ":" + (V.done ? 1 : 0);
+  if (card.dataset.key === key) return;
+  card.dataset.key = key; clear(card);
+  const box = el("div", "seq");
+  const broke = V.bu[0] < RULES.startPrice && V.bu[1] < RULES.startPrice;
+  box.appendChild(el("h3", null, `自动分配 · 剩下 ${V.an} 件`));
+  box.appendChild(el("small", "dim", broke ? "双方都没钱了，每件归当件的轮值方" : `${nameOf(V, 1 - V.so, me)} 已满员，剩下的全部归 ${nameOf(V, V.so, me)}`));
+  const row = (no, s, label, pc, pending) => {
+    const r = el("div", "srow" + (pending ? " pending" : ""));
+    r.appendChild(el("span", "no", `第 ${no} 件`));
+    if (V.md !== "A") r.appendChild(avatar(24, { pos: "", en: label, pc, load: true }, "chip"));
+    r.appendChild(el("span", null, label));
+    r.appendChild(el("span", "dim", `→ ${nameOf(V, s, me)}${pending ? "（分配中）" : ""}`));
+    box.appendChild(r);
+  };
+  for (const { s, e } of landed) row(e[0], s, e[2], e[11], false);
+  if (!V.done && V.lot) row(V.ln, V.so, V.lot.a === 1 ? `${V.lot.hb || "?"} · ${V.lot.pos}` : V.lot.nm, V.lot.pc, true);
+  card.appendChild(box);
 }
 function renderLotCard(V) {
   const card = $("lot-card");
@@ -2210,7 +2367,7 @@ function renderGame(V) {
   $("lot-theme").textContent = theme ? `${theme.name} · ${MODE_ZH[V.md]}` : `主题：？？？ · ${MODE_ZH[V.md]}`;
   const intro = V.ph === "intro";
   $("lot-no").textContent = intro ? "即将开拍" : `第 ${V.ln} 件 / 共 ${RULES.lots} 件`;
-  if (intro) renderIntroCard(V); else renderLotCard(V);
+  if (intro) renderIntroCard(V); else if (V.ph === "auto" && V.as >= 0) renderSeqCard(V, me); else renderLotCard(V);
   $("price-row").classList.toggle("hidden", intro);
   $("log").classList.toggle("hidden", intro);
 
@@ -2311,7 +2468,7 @@ function renderGame(V) {
     const mine = V.ph === "pick" && V.so === me;
     const pending = guestPending(V);
     $("solo-text").textContent = V.ph === "auto"
-      ? `${nameOf(V, 1 - V.so, me)} 的阵容已满，剩下的球员自动归 ${nameOf(V, V.so, me)}，$0。`
+      ? (V.bu[0] < RULES.startPrice && V.bu[1] < RULES.startPrice ? "双方都没钱了，剩下的每件按轮值方自动分配，$0。" : `${nameOf(V, 1 - V.so, me)} 的阵容已满，剩下的球员自动归 ${nameOf(V, V.so, me)}，$0。`)
       : mine ? `${nameOf(V, 1 - me, me)} 钱不够出价。这位免费，你要吗？不要（或超时）就归对面。`
         : `${nameOf(V, V.so, me)} 正在免费选要不要这一件…不要就归你。`;
     $("solo-btns").classList.toggle("hidden", !mine);
@@ -2488,6 +2645,9 @@ function renderResult(V) {
   const hc = V.rv.hc === 1 ? 1 : 0;
   const odds = seriesOdds(res, teams, hc);
   const sim = simulateSeries(res, teams, V.rv.sd, hc);
+  const counted = V.rs && V.rs.last === V.gid;
+  renderScore($("res-score"), V, counted && S.shownGid !== V.gid ? sim.winner : null);
+  const deals = $("deals"); clear(deals); deals.classList.add("hidden");
   const steps = [];
   let at = 900;
   const run = [0, 0];
@@ -2559,6 +2719,13 @@ function renderResult(V) {
     const M = sim.mvp, MP = teams[M.side][res.lineups[M.side].slots[M.k].i];
     verdict.appendChild(el("div", "notes", `系列赛 MVP：${MP.zh}（${nameS(M.side)}），场均 ${M.avg.toFixed(1)} 分`));
     if ((w === 0 && odds.pSeries < 0.5) || (w === 1 && odds.pSeries > 0.5)) verdict.appendChild(el("div", "notes", `爆冷：赛前胜率只有 ${Math.round(pS[w] * 100)}%`));
+    // key deals and the room score only now, after the series result
+    const kd = keyDeals(teams, res, sim, nameS);
+    clear(deals); deals.appendChild(el("b", null, "关键交易"));
+    for (const line of [kd.picks[l], kd.picks[r], kd.send]) if (line) deals.appendChild(el("div", null, line));
+    deals.classList.remove("hidden");
+    S.shownGid = V.gid;
+    renderScore($("res-score"), V, null);
     $("btn-skip").classList.add("hidden");
     renderAgain();
   } });
@@ -2592,10 +2759,29 @@ function renderPhotoCredits(teams) {
   const n = el("div", null, "其他照片来自 ESPN 和 NBA.com 的球员头像，直接从对方网站加载。"); box.appendChild(n);
 }
 function renderAgain() {
-  const isHost = S.role === "host";
-  $("btn-again").classList.toggle("hidden", !isHost);
-  $("btn-again").disabled = !isHost;
-  $("again-msg").textContent = isHost ? (S.guestPresent ? "回大厅，下一局重新随机抽主题" : "对手已离开，回大厅等新对手") : "等房主开下一局";
+  const isHost = S.role === "host", live = currentView();
+  const again = $("btn-again"), lob = $("btn-lobby"), msg = $("again-msg");
+  const sameSet = S.lobby.tm === "P" ? "同一个主题" : "重新随机抽主题";
+  if (isHost) {
+    const gid = S.st && S.st.ph === "reveal" ? S.st.gid : "";
+    const meReady = gid && S.ready.h === gid, guestReady = gid && S.ready.g === gid;
+    again.classList.toggle("hidden", !gid); again.disabled = !!meReady || !S.guestPresent;
+    again.textContent = meReady ? "已准备，等对手" : "再来一局";
+    lob.classList.remove("hidden"); lob.textContent = "回大厅换设置"; lob.onclick = backToLobby;
+    msg.textContent = !S.guestPresent ? "对手已离开，回大厅等新对手" : guestReady ? `对手已准备，按“再来一局”直接开下一局（${sameSet}）` : `双方都按“再来一局”就直接开下一局（${sameSet}）`;
+    return;
+  }
+  const inLobby = !live || live.ph === "lobby";
+  if (inLobby) { // the host went back to the lobby while we were still reading
+    again.classList.add("hidden");
+    lob.classList.remove("hidden"); lob.textContent = "去大厅"; lob.onclick = () => { S.keptAck = true; render(); };
+    msg.textContent = "房主已回到大厅";
+    return;
+  }
+  const ready = S.myReady === live.gid, hostReady = live.rd && live.rd[0] === 1;
+  again.classList.remove("hidden"); again.disabled = ready; again.textContent = ready ? "已准备，等房主" : "再来一局";
+  lob.classList.add("hidden");
+  msg.textContent = hostReady ? "房主已准备，按“再来一局”直接开下一局" : ready ? "已告诉房主你准备好了" : "双方都按“再来一局”就直接开下一局";
 }
 
 // ---- clock (runs every frame, independent of state rendering) ----
@@ -2604,7 +2790,7 @@ function clockFrame() {
   const V = S.lastView;
   if (!isPlaying(V)) return;
   const rem = S.role === "host" && S.st ? (S.guestPresent ? Math.max(0, S.deadline - performance.now()) : S.st.ms) : remainingMs();
-  const full = { intro: RULES.introMs, pick: RULES.pickMs, auto: RULES.autoMs }[V.ph] || (V.ld >= 0 ? RULES.bidMs : RULES.openMs);
+  const full = { intro: RULES.introMs, pick: RULES.pickMs, auto: V.as >= 0 ? Math.min(RULES.seqMs, Math.floor(RULES.seqMaxMs / (V.an || 1))) : RULES.autoMs }[V.ph] || (V.ld >= 0 ? RULES.bidMs : RULES.openMs);
   const secs = Math.ceil(rem / 1000);
   const num = $("clock-num");
   if (num.textContent !== String(secs)) num.textContent = String(secs);
@@ -2637,7 +2823,7 @@ function wire() {
   $("tm-R").onclick = () => { S.lobby.tm = "R"; publish(); render(); };
   $("tm-P").onclick = () => { S.lobby.tm = "P"; publish(); render(); };
   $("tsearch").oninput = e => { S.lobby.q = e.target.value; renderThemePicker(); };
-  $("btn-again").onclick = backToLobby;
+  $("btn-again").onclick = () => (S.role === "host" ? hostReady() : guestReady());
   const custom = kind => { const v = Number($("custom-amt").value); doAct(kind, Number.isFinite(v) ? Math.trunc(v) : NaN); $("custom-amt").value = ""; };
   $("b-take").onclick = () => custom("take");
   $("b-pass").onclick = () => doAct("pass");
